@@ -122,7 +122,12 @@ export default function MercadoPage() {
       await refresh();
       await cargar();
     } catch (e) {
-      setAviso(e instanceof Error ? e.message : String(e));
+      const msg = e instanceof Error ? e.message : String(e);
+      setAviso(
+        msg.includes("MarketNotExpired")
+          ? "La red devnet todavía no marca el cierre (su reloj va unos segundos atrasado). Intenta de nuevo en 30 segundos."
+          : msg,
+      );
     } finally {
       setOcupado(false);
     }

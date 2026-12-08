@@ -16,7 +16,9 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@anchor-lang/core"],
+  // ws / rpc-websockets break when webpack bundles them on the server ("b.mask is not a function" -> reconnect
+  // loop -> heap OOM, PROVEN 2026-12-08); load them from node_modules instead.
+  serverExternalPackages: ["@anchor-lang/core", "@solana/web3.js", "rpc-websockets", "ws"],
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {

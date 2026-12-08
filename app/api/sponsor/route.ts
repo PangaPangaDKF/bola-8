@@ -4,7 +4,8 @@ import {
   PublicKey,
   SystemProgram,
   Transaction,
-  sendAndConfirmTransaction,
+  type Connection,
+  type Keypair,
 } from "@solana/web3.js";
 import {
   createAssociatedTokenAccountIdempotentInstruction,
@@ -31,6 +32,24 @@ const USDC_TOPE = 500 * 10 ** USDC_DECIMALES;
 const ultimo = new Map<string, number>();
 let solEntregado = 0;
 let usdcEntregado = 0;
+
+/** Send and confirm by polling (no websocket subscription on the server; see next.config.ts). */
+async function enviarYConfirmar(connection: Connection, tx: Transaction, kp: Keypair): Promise<string> {
+  const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("confirmed");
+  tx.recentBlockhash = blockhash;
+  tx.feePayer = kp.publicKey;
+  tx.sign(kp);
+  const signature = await connection.sendRawTransaction(tx.serialize(), { maxRetries: 3 });
+  for (let i = 0; i < 40; i++) {
+    const { value } = await connection.getSignatureStatuses([signature]);
+    const st = value[0];
+    if (st?.err) throw new Error("transacción fallida");
+    if (st?.confirmationStatus === "confirmed" || st?.confirmationStatus === "finalized") return signature;
+    if ((await connection.getBlockHeight("confirmed")) > lastValidBlockHeight) throw new Error("expiró");
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error("sin confirmación");
+}
 
 async function saldoUsdc(connection: ReturnType<typeof conexionDevnet>, ata: PublicKey): Promise<number> {
   try {
@@ -87,7 +106,7 @@ export async function POST(req: Request) {
         createTransferCheckedInstruction(ataOrigen, USDC_MINT, ataDestino, kp.publicKey, USDC_DROP, USDC_DECIMALES),
       );
     }
-    const signature = await sendAndConfirmTransaction(connection, tx, [kp], { commitment: "confirmed" });
+    const signature = await enviarYConfirmar(connection, tx, kp);
     ultimo.set(clave, Date.now());
     if (darSol) solEntregado += SOL_DROP;
     if (darUsdc) usdcEntregado += USDC_DROP;

@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- plain Node CommonJS script, run with `node`, not bundled */
 /**
  * Full Bola 8 cycle on devnet with a throwaway burner (never the builder wallet):
- *   faucet -> createMarket "[XX] ..." (5 min) -> buy YES -> wait for end -> resolve YES -> claim.
+ *   faucet -> createMarket "[XX] ..." (6 min) -> buy YES -> wait for end -> resolve YES -> claim.
  * Prints every tx signature with an explorer link and the SOL spent per step.
  *
  * Usage: node scripts/ciclo-completo.cjs [CO|VE|AR] [--fondos-solo]
@@ -64,8 +64,8 @@ async function main() {
 
   const provider = new AnchorProvider(connection, new Wallet(kp), { commitment: "confirmed" });
   const client = PmAmmClient.fromProvider(provider, PROGRAM_ID, USDC_MINT);
-  const name = `[${code}] Prueba ciclo Bola 8 (5 min)`;
-  const created = await client.send.createMarket({ name, durationSecs: 300, initialPriceBps: 5000, depositUsdc: 20 });
+  const name = `[${code}] Prueba ciclo Bola 8 (6 min)`;
+  const created = await client.send.createMarket({ name, durationSecs: 360, initialPriceBps: 5000, depositUsdc: 20 });
   const market = new PublicKey(String(created.marketPda));
   const s1 = await sol();
   console.log(`2 crear    ok · ${market.toBase58()} · costó ${(s0 - s1).toFixed(4)} SOL · ${tx(created.signature)}`);
@@ -73,12 +73,23 @@ async function main() {
   const buy = await client.send.swap(market, "usdcToYes", 5_000_000, 0);
   console.log(`3 comprar  ok · 5 mUSDC -> SÍ · ${tx(buy)}`);
 
+  // Wait on the CHAIN clock, not this PC's: devnet's clock lags wall time (PROVEN: MarketNotExpired 6003 at +5 s).
   const m = await client.fetchMarket(market);
-  const wait = m.endTs.toNumber() * 1000 - Date.now() + 5000;
-  console.log(`4 esperar  ${Math.ceil(wait / 1000)} s hasta el cierre…`);
-  await sleep(Math.max(0, wait));
+  const endTs = m.endTs.toNumber();
+  const chainNow = async () => (await connection.getBlockTime(await connection.getSlot("confirmed"))) || 0;
+  console.log(`4 esperar  ~${Math.max(0, endTs - Math.floor(Date.now() / 1000))} s hasta el cierre (reloj de la cadena)…`);
+  while ((await chainNow()) <= endTs + 2) await sleep(10_000);
 
-  const resolved = await client.send.resolveMarket(market, "yes");
+  let resolved = null;
+  for (let i = 0; i < 12 && !resolved; i++) {
+    try {
+      resolved = await client.send.resolveMarket(market, "yes");
+    } catch (e) {
+      if (!String((e && e.message) || e).includes("MarketNotExpired")) throw e;
+      await sleep(10_000);
+    }
+  }
+  if (!resolved) throw new Error("la cadena no marcó el cierre en 2 minutos");
   console.log(`5 resolver ok · ganó SÍ · ${tx(resolved)}`);
   const claimed = await client.send.claimWinnings(market);
   console.log(`6 reclamar ok · ${tx(claimed)}`);
