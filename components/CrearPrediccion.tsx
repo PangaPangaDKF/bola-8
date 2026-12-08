@@ -22,7 +22,7 @@ const DURACIONES = [
   { secs: 86_400, label: "1 día" },
   { secs: 604_800, label: "7 días" },
 ];
-const SOL_MINIMO = 0.005;
+const SOL_MINIMO = 0.03; // createMarket costs ~0.028 SOL of rent (PROVEN 2026-12-08)
 const ahoraSecs = () => Math.floor(Date.now() / 1000);
 const campo =
   "mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-slate-100 outline-none focus:border-amber-400";

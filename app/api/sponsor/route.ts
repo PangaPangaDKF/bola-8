@@ -22,7 +22,7 @@ export const runtime = "nodejs";
 // each burner gets SOL for fees/rent and mUSDC to trade or seed a market, once per hour, with
 // per-instance caps (they reset when the server instance restarts: devnet demo, said in README).
 const SOL_DROP = Math.round(0.05 * LAMPORTS_PER_SOL);
-const SOL_MINIMO = 0.01 * LAMPORTS_PER_SOL;
+const SOL_MINIMO = 0.03 * LAMPORTS_PER_SOL; // enough to create one market (~0.028 SOL rent)
 const SOL_TOPE = 3 * LAMPORTS_PER_SOL;
 const USDC_DECIMALES = 6;
 const USDC_DROP = 50 * 10 ** USDC_DECIMALES;
