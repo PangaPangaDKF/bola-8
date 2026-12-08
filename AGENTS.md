@@ -30,7 +30,7 @@ Load the skill for the area you touch (`.claude/skills/`):
 
 Invariants:
 1. Server-only secrets (`SOLANA_RPC_URL`, `BUILDER_WALLET_JSON`) never get a `NEXT_PUBLIC_` prefix and are never logged.
-2. On-chain calls live in `lib/` and `app/api/`; components never build transactions inline.
+2. Signing goes through the pm-AMM client from `useDemoWallet()` (burner or connected wallet); server secrets stay in `lib/server/`.
 3. `webpack` must keep `serverExternalPackages` for `ws`, `rpc-websockets`, `@solana/web3.js`, `@anchor-lang/core`
    (bundling `ws` crashes the build); do NOT externalize `@pm-amm/sdk`.
 4. One improvement per turn; audit first (list files and violations), then edit.

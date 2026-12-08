@@ -16,7 +16,7 @@ Pick your country on the map, see its local markets, and guess what you know. Th
 
 - Anyone can create a local prediction for their country.
 - Anyone can buy YES or NO shares.
-- The market creator resolves it, citing a source in the on-chain record.
+- The market creator resolves it with the rules and source chosen at creation (shown to the creator).
 - Winners claim their payout.
 
 ## Demo flow
@@ -25,7 +25,7 @@ Pick your country on the map, see its local markets, and guess what you know. Th
 2. Inside the country page, open a market or hit **"+ Crear adivinanza en …"**.
 3. Optionally hit **"Conectar billetera"** (Phantom, Solflare or any Wallet Standard wallet set to devnet); otherwise a
    burner wallet signs for you.
-4. Hit **"Adivinar SÍ 50¢"**: the trade sheet shows what you pay, what you receive, the fee and the new probability.
+4. Hit **"Adivinar SÍ 50¢"**: the trade box shows what you pay, what you receive (approx.), the fee and the average price; a SÍ/NO switch picks the side.
 5. The creator resolves the market citing a source.
 6. Winners claim their winnings.
 
@@ -33,8 +33,8 @@ Pick your country on the map, see its local markets, and guess what you know. Th
 
 - **Your own wallet or a burner.** "Conectar billetera" uses `@solana/wallet-adapter` (Wallet Standard: Phantom,
   Solflare, Backpack…); every trade then asks for approval in the wallet. Low wallets get test funds from `/api/sponsor`.
-- **Burner wallet in the browser (fallback).** On first load a keypair is created and kept in `localStorage`, then funded by the pm-AMM devnet faucet (mUSDC + a little SOL for fees); if the faucet is down (it returned HTTP 500 on demo day), `/api/sponsor` takes over. No wallet extension, no popups: the client signs directly. Devnet only.
-- **`/api/sponsor`** gives each new burner 0.05 SOL (fees and rent) and 50 test mUSDC (to trade or seed a market) from the builder wallet. It is capped (per-wallet cooldown and a total demo cap) and needs the builder wallet only on the server.
+- **Burner wallet in the browser (fallback).** On first load a keypair is created and kept in `localStorage`, then funded by `/api/sponsor` (the public pm-AMM devnet faucet is offline). No wallet extension, no popups: the client signs directly. Devnet only.
+- **`/api/sponsor`** gives each new burner 0.05 SOL (fees and rent) and 50 test USDC (to trade or seed a market) from the builder wallet. It is capped (per-wallet cooldown and a total demo cap) and needs the builder wallet only on the server.
 - **Markets are pm-AMM markets.** Creation calls `createMarket` with the market name `"[CO] question"`, so a country's markets are identifiable by prefix.
 - **`/api/mercados/[code]`** lists a country's markets server-side, with a cache and a rate limit, so the browser does not hammer the RPC.
 

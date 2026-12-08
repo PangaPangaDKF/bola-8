@@ -181,7 +181,7 @@ export default function PaisPage() {
                           <span>SÍ</span>
                           {pct !== null ? <span className="font-mono">{pct}%</span> : null}
                         </Link>
-                        <Link href={`/mercado/${pda}`} className="btn btn-no min-h-11 px-3 text-sm">
+                        <Link href={`/mercado/${pda}?lado=no`} className="btn btn-no min-h-11 px-3 text-sm">
                           <span>NO</span>
                           {pct !== null ? <span className="font-mono">{100 - pct}%</span> : null}
                         </Link>

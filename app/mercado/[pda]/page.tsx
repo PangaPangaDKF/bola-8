@@ -35,6 +35,12 @@ export default function MercadoPage() {
   const [confirmando, setConfirmando] = useState(false);
   const metaRaw = useSyncExternalStore(suscribirStorage, () => leerMetaRaw(pda), () => null);
   const meta = useMemo(() => parsearMeta(metaRaw), [metaRaw]);
+  // Side chosen on the card (?lado=no) or with the SÍ/NO switch in the buy box.
+  const ladoUrl = useSyncExternalStore(suscribirStorage, () => new URLSearchParams(window.location.search).get("lado"), () => null);
+  const [ladoElegido, setLadoElegido] = useState<"si" | "no" | null>(null);
+  const lado: "si" | "no" = ladoElegido ?? (ladoUrl === "no" ? "no" : "si");
+  const direccion = lado === "si" ? "usdcToYes" : "usdcToNo";
+  const LADO = lado === "si" ? "SÍ" : "NO";
 
   const cargar = useCallback(async () => {
     if (!client) return;
@@ -47,7 +53,7 @@ export default function MercadoPage() {
     Promise.resolve()
       .then(() => client.fetchMarket(new PublicKey(pda)))
       .then((m) => { if (!cancel) setMarket(m); })
-      .catch((e: unknown) => { if (!cancel) setAviso(e instanceof Error ? e.message : String(e)); });
+      .catch((e: unknown) => { if (!cancel) setAviso(traducirError(e)); });
     return () => { cancel = true; };
   }, [client, pda]);
 
@@ -55,20 +61,20 @@ export default function MercadoPage() {
   const cotizacion = useMemo(() => {
     if (!market || !estado || estado.resolved || estado.expired || cantidad <= 0) return null;
     try {
-      return quoteSwap(market, "usdcToYes", Math.round(cantidad * 1e6));
+      return quoteSwap(market, direccion, Math.round(cantidad * 1e6));
     } catch {
       return null;
     }
-  }, [market, estado, cantidad]);
+  }, [market, estado, cantidad, direccion]);
 
   async function operar() {
     if (!client || !cotizacion) return;
     setOcupado(true); setAviso(null); setFirma(null);
     try {
-      const sig = await client.send.swap(new PublicKey(pda), "usdcToYes", Math.round(cantidad * 1e6), minOutput(cotizacion));
+      const sig = await client.send.swap(new PublicKey(pda), direccion, Math.round(cantidad * 1e6), minOutput(cotizacion));
       setFirma(sig); await refresh(); await cargar();
     } catch (e) {
-      setAviso(e instanceof Error ? e.message : String(e));
+      setAviso(traducirError(e));
     } finally {
       setOcupado(false); setConfirmando(false);
     }
@@ -81,7 +87,7 @@ export default function MercadoPage() {
       const sig = await client.send.claimWinnings(new PublicKey(pda));
       setFirma(sig); await refresh(); await cargar();
     } catch (e) {
-      setAviso(e instanceof Error ? e.message : String(e));
+      setAviso(traducirError(e));
     } finally {
       setOcupado(false);
     }
@@ -95,7 +101,7 @@ export default function MercadoPage() {
       setFirma(sig); await refresh(); await cargar();
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      setAviso(msg.includes("MarketNotExpired") ? "La red devnet todavía no marca el cierre (su reloj va unos segundos atrasado). Intenta de nuevo en 30 segundos." : msg);
+      setAviso(msg.includes("MarketNotExpired") ? "La red devnet todavía no marca el cierre (su reloj va unos segundos atrasado). Intenta de nuevo en 30 segundos." : traducirError(e));
     } finally {
       setOcupado(false);
     }
@@ -110,7 +116,8 @@ export default function MercadoPage() {
   const esCreador = !!publicKey && !!market && market.authority.equals(publicKey);
   const puedeResolver = esCreador && !!estado && estado.expired && !estado.resolved;
   const esperaResolucion = !!estado && estado.expired && !estado.resolved && !esCreador;
-  const puedeOperar = status === "ready" && !!balances && balances.sol > 0.001 && !!cotizacion && !ocupado;
+  const alcanza = !!balances && balances.usdc >= cantidad;
+  const puedeOperar = status === "ready" && !!balances && balances.sol > 0.001 && alcanza && !!cotizacion && !ocupado;
   const siPct = estado ? Math.min(100, Math.max(0, Math.round(estado.price * 100))) : 50;
 
   return (
@@ -197,7 +204,13 @@ export default function MercadoPage() {
             </>
           ) : (
             <>
-              <h2 className="font-display text-lg tracking-tight text-ink">Adivina SÍ</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display text-lg tracking-tight text-ink">Adivina {LADO}</h2>
+                <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Elegir SÍ o NO">
+                  <button type="button" aria-pressed={lado === "si"} onClick={() => { setLadoElegido("si"); setConfirmando(false); }} className={`btn min-h-11 px-4 py-2 text-sm ${lado === "si" ? "btn-si" : "btn-blanco"}`}>SÍ</button>
+                  <button type="button" aria-pressed={lado === "no"} onClick={() => { setLadoElegido("no"); setConfirmando(false); }} className={`btn min-h-11 px-4 py-2 text-sm ${lado === "no" ? "btn-no" : "btn-blanco"}`}>NO</button>
+                </div>
+              </div>
               <label className="mt-3 block text-sm font-bold text-ink" htmlFor="cantidad">Cuánto pones (USDC de prueba)</label>
               <input id="cantidad" type="number" min={1} max={balances?.usdc ?? 1000} step={1} value={cantidad} onChange={(e) => { setCantidad(Number(e.target.value)); setConfirmando(false); }} className="campo mt-1.5 min-h-11 font-mono text-lg font-medium" />
               <div className="mt-2.5 flex gap-2" role="group" aria-label="Sumar monto rápido">
@@ -208,7 +221,7 @@ export default function MercadoPage() {
               {cotizacion ? (
                 <dl className="mt-4 grid grid-cols-2 gap-y-2 rounded-2xl bg-ice p-4 text-sm">
                   <dt className="text-muted">Recibes (aprox.)</dt>
-                  <dd className="text-right font-mono font-medium text-up">{(cotizacion.out / 1_000_000).toFixed(4)} SÍ</dd>
+                  <dd className="text-right font-mono font-medium text-up">{(cotizacion.out / 1_000_000).toFixed(4)} {LADO}</dd>
                   <dt className="text-muted">Comisión incluida</dt>
                   <dd className="text-right font-mono text-ink">{(cotizacion.fee / 1_000_000).toFixed(4)} USDC</dd>
                   <dt className="text-muted">Precio promedio</dt>
@@ -219,12 +232,15 @@ export default function MercadoPage() {
               )}
               {confirmando ? (
                 <div className="mt-4 flex gap-2.5">
-                  <button onClick={operar} disabled={!puedeOperar} className="btn btn-si min-h-11 flex-1">{ocupado ? "Firmando…" : "Confirmar: adivino SÍ"}</button>
+                  <button onClick={operar} disabled={!puedeOperar} className={`btn ${lado === "si" ? "btn-si" : "btn-no"} min-h-11 flex-1`}>{ocupado ? "Firmando…" : `Confirmar: adivino ${LADO}`}</button>
                   <button onClick={() => setConfirmando(false)} className="btn btn-blanco min-h-11">Cancelar</button>
                 </div>
               ) : (
-                <button onClick={() => setConfirmando(true)} disabled={!puedeOperar} className="btn btn-si mt-4 min-h-11 w-full">{status !== "ready" ? "Preparando billetera…" : `Adivinar SÍ ${siPct}¢`}</button>
+                <button onClick={() => setConfirmando(true)} disabled={!puedeOperar} className={`btn ${lado === "si" ? "btn-si" : "btn-no"} mt-4 min-h-11 w-full`}>{status !== "ready" ? "Preparando billetera…" : `Adivinar ${LADO} ${lado === "si" ? siPct : 100 - siPct}¢`}</button>
               )}
+              {status === "ready" && balances && !alcanza ? (
+                <p className="mt-2 text-xs font-medium text-down">Tienes {balances.usdc.toFixed(2)} USDC de prueba: baja el monto.</p>
+              ) : null}
               {status === "ready" && balances && balances.sol <= 0.001 ? (
                 <p className="mt-2 text-xs font-medium text-down">Tu billetera de prueba aún no tiene SOL para la comisión de red.</p>
               ) : null}
@@ -241,4 +257,16 @@ export default function MercadoPage() {
       </div>
     </main>
   );
+}
+
+function traducirError(e: unknown): string {
+  const msg = e instanceof Error ? e.message : String(e);
+  const m = msg.toLowerCase();
+  if (m.includes("rejected") || m.includes("denied") || m.includes("cancel")) return "Cancelaste la firma en tu billetera.";
+  if (m.includes("slippage") || m.includes("0x1771")) return "El precio se movió mientras firmabas. Vuelve a intentarlo.";
+  if (m.includes("insufficient") || m.includes("0x1")) return "Saldo insuficiente de SOL o USDC de prueba.";
+  if (m.includes("blockhash") || m.includes("timeout") || m.includes("fetch") || m.includes("429"))
+    return "La red devnet no respondió a tiempo. Intenta de nuevo en unos segundos.";
+  if (m.includes("invalid public key")) return "Esa dirección de mercado no es válida.";
+  return `No se pudo completar: ${msg}`;
 }

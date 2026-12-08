@@ -27,7 +27,7 @@ const SOL_TOPE = 3 * LAMPORTS_PER_SOL;
 const USDC_DECIMALES = 6;
 const USDC_DROP = 50 * 10 ** USDC_DECIMALES;
 const USDC_MINIMO = 10 * 10 ** USDC_DECIMALES;
-const USDC_TOPE = 500 * 10 ** USDC_DECIMALES;
+const USDC_TOPE = 5000 * 10 ** USDC_DECIMALES;
 
 const ultimo = new Map<string, number>();
 let solEntregado = 0;
@@ -96,6 +96,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "espera una hora" }, { status: 429 });
   }
 
+  // Reserve the cooldown and the caps BEFORE sending, so parallel requests cannot all pass the checks.
+  ultimo.set(clave, Date.now());
+  if (darSol) solEntregado += SOL_DROP;
+  if (darUsdc) usdcEntregado += USDC_DROP;
   try {
     const tx = new Transaction();
     if (darSol) tx.add(SystemProgram.transfer({ fromPubkey: kp.publicKey, toPubkey: wallet, lamports: SOL_DROP }));
@@ -107,9 +111,6 @@ export async function POST(req: Request) {
       );
     }
     const signature = await enviarYConfirmar(connection, tx, kp);
-    ultimo.set(clave, Date.now());
-    if (darSol) solEntregado += SOL_DROP;
-    if (darUsdc) usdcEntregado += USDC_DROP;
     return NextResponse.json({
       ok: true,
       signature,
@@ -117,6 +118,10 @@ export async function POST(req: Request) {
       usdc: darUsdc ? USDC_DROP / 10 ** USDC_DECIMALES : 0,
     });
   } catch {
+    // Not sent: give the reservation back.
+    ultimo.delete(clave);
+    if (darSol) solEntregado -= SOL_DROP;
+    if (darUsdc) usdcEntregado -= USDC_DROP;
     return NextResponse.json({ error: "no se pudo enviar el saldo de prueba" }, { status: 502 });
   }
 }

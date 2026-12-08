@@ -100,7 +100,7 @@ export type FundResult =
  * `{ funded: false, reason }` so the UI can show it.
  */
 export async function fundBurner(connection: Connection, owner: PublicKey): Promise<FundResult> {
-  if (!DEVNET.faucetUrl) return { funded: false, reason: "faucet off: sponsor route tops up" };
+  if (!DEVNET.faucetUrl) return { funded: false, reason: "Cargando tu saldo de prueba…" };
   try {
     const res = await fetch(DEVNET.faucetUrl, {
       method: "POST",

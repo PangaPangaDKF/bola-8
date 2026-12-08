@@ -90,7 +90,7 @@ export function PrediccionesGente({ code, nuevas }: Props) {
                     <span>SÍ</span>
                     <span className="font-mono">{pct}%</span>
                   </Link>
-                  <Link href={`/mercado/${p.pda}`} className="btn btn-no min-h-11 px-3 text-sm">
+                  <Link href={`/mercado/${p.pda}?lado=no`} className="btn btn-no min-h-11 px-3 text-sm">
                     <span>NO</span>
                     <span className="font-mono">{100 - pct}%</span>
                   </Link>
