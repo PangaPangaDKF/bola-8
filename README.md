@@ -21,8 +21,8 @@ Pick your country on a world map, see its local markets, and bet on what you kno
 
 ## How it works
 
-- **Burner wallet in the browser.** On first load a keypair is created and kept in `localStorage`, then funded by the pm-AMM devnet faucet (mUSDC + a little SOL for fees). No wallet extension, no popups: the client signs directly. Devnet only.
-- **`/api/sponsor`** gives 0.02 SOL per burner so new users can pay fees. It is capped (per-wallet cooldown and a total demo cap) and needs the builder wallet only on the server.
+- **Burner wallet in the browser.** On first load a keypair is created and kept in `localStorage`, then funded by the pm-AMM devnet faucet (mUSDC + a little SOL for fees); if the faucet is down (it returned HTTP 500 on demo day), `/api/sponsor` takes over. No wallet extension, no popups: the client signs directly. Devnet only.
+- **`/api/sponsor`** gives each new burner 0.05 SOL (fees and rent) and 50 test mUSDC (to trade or seed a market) from the builder wallet. It is capped (per-wallet cooldown and a total demo cap) and needs the builder wallet only on the server.
 - **Markets are pm-AMM markets.** Creation calls `createMarket` with the market name `"[CO] question"`, so a country's markets are identifiable by prefix.
 - **`/api/mercados/[code]`** lists a country's markets server-side, with a cache and a rate limit, so the browser does not hammer the RPC.
 
@@ -54,7 +54,7 @@ Then open http://localhost:3000.
 | `NEXT_PUBLIC_APP_URL` | Public (browser) | App URL; used in links and as the API CORS origin. |
 | `NEXT_PUBLIC_SOLANA_RPC` | Public (browser) | Solana RPC endpoint. Defaults to the public devnet RPC. |
 | `SOLANA_RPC_URL` | Server only | Hackathon devnet RPC (Helius / OrbitFlare) with a key. |
-| `BUILDER_WALLET_JSON` | Server only, **secret** | Devnet wallet that sponsors 0.02 SOL per burner. On Vercel set it as a secret env var. |
+| `BUILDER_WALLET_JSON` | Server only, **secret** | Devnet wallet that sponsors 0.05 SOL + 50 mUSDC per burner. On Vercel set it as a secret env var. |
 
 Public variables reach the browser. Never put a keyed RPC URL or a secret in a `NEXT_PUBLIC_` variable.
 

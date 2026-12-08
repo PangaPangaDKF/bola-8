@@ -47,7 +47,7 @@ export default function Home() {
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-slate-800 px-5 py-8 text-sm text-slate-400">
         <p>Bola 8 · Hackatón Solana 2026</p>
         <a
-          href="#"
+          href="https://github.com/PangaPangaDKF/bola-8"
           className={`rounded font-semibold text-amber-400 underline-offset-4 hover:underline ${FOCO}`}
         >
           Ver el código

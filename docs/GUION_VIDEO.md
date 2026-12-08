@@ -36,7 +36,7 @@ Duración total: 3:00.
 **Qué hacer:** abrir el mercado, comprar SÍ. En la hoja de compra mostrar: lo que paga, lo que recibe, la comisión y la nueva probabilidad. Confirmar y volver a la tarjeta para ver el precio nuevo.
 
 **Qué decir:**
-> "Opero SÍ: esto pago, esto recibo, esta comisión, esta nueva probabilidad. Confirmado. ¿Y la billetera? No instalé nada: la burner se crea en el navegador al entrar, se financia con el faucet de devnet y el patrocinador le da 0.02 SOL para las comisiones. Miren cómo se movió la probabilidad."
+> "Opero SÍ: esto pago, esto recibo, esta comisión, esta nueva probabilidad. Confirmado. ¿Y la billetera? No instalé nada: la burner se crea en el navegador al entrar, y nuestro patrocinador le da SOL y mUSDC de prueba para operar. Miren cómo se movió la probabilidad."
 
 ## 2:20–2:50 · Resolver y reclamar (30 s)
 
