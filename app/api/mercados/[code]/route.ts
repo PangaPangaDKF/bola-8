@@ -49,6 +49,8 @@ async function leerPais(client: PmAmmClient, code: CodigoPais): Promise<Predicci
       const m = client.program.coder.accounts.decode<MarketAccount>("market", account.data);
       const partes = separarNombre(decodeName(m.name));
       if (!partes || partes.code !== code) continue;
+      // Markets created by scripts/ciclo-completo.cjs (end-to-end test) are not shown to users.
+      if (partes.pregunta.startsWith("Prueba ciclo")) continue;
       const st = marketState(m, ahora);
       lista.push({
         creadoTs: m.startTs.toNumber(),
