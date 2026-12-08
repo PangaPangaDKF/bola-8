@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ve-luz-maracaibo",
+    "pais": "VE",
+    "pregunta": "¿Vuelve la luz en Maracaibo antes de las 10 pm?",
+    "personaje": "adivina",
+    "dias": 7,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ve-dolar-mes",
+    "pais": "VE",
+    "pregunta": "¿El dólar sube más de 10% este mes?",
+    "personaje": "trader",
+    "dias": 30,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "co-cucuta-3am",
+    "pais": "CO",
+    "pregunta": "¿Te roban en el centro de Cúcuta a las 3 am?",
+    "personaje": "adivina",
+    "dias": 14,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "co-futbol",
+    "pais": "CO",
+    "pregunta": "¿Gana Colombia su próximo partido?",
+    "personaje": "deidad",
+    "dias": 7,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ar-dolar-mes",
+    "pais": "AR",
+    "pregunta": "¿El dólar sube más de 15% este mes?",
+    "personaje": "trader",
+    "dias": 30,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ar-boca",
+    "pais": "AR",
+    "pregunta": "¿Gana Boca el próximo superclásico?",
+    "personaje": "deidad",
+    "dias": 14,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "global-calvicie",
+    "pais": "GLOBAL",
+    "pregunta": "¿Descubren la cura de la calvicie antes de 2030?",
+    "personaje": "adivina",
+    "dias": 365,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "global-microplasticos",
+    "pais": "GLOBAL",
+    "pregunta": "¿Los microplásticos nos darán poderes?",
+    "personaje": "deidad",
+    "dias": 180,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "global-sol-15m",
+    "pais": "GLOBAL",
+    "pregunta": "¿Sube SOL en los próximos 15 minutos?",
+    "personaje": "trader",
+    "dias": 0.0104166667,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 10
+  }
+]
