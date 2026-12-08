@@ -2,18 +2,26 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { PublicKey } from "@solana/web3.js";
-import type { MarketAccount } from "@pm-amm/sdk";
+import { decodeName, type MarketAccount, type Side } from "@pm-amm/sdk";
 import { BarraBilletera } from "@/components/BarraBilletera";
+import { ReglasNicho } from "@/components/CrearPrediccion";
 import { DEVNET_QUERY, EXPLORER } from "@/lib/config";
 import { seedPorPda, type Registro } from "@/lib/mercados";
 import { PERSONAJES } from "@/lib/personajes";
 import { marketState, minOutput, quoteSwap } from "@/lib/pm-amm-helpers";
 import { useDemoWallet } from "@/lib/useDemoWallet";
 import registroJson from "@/data/mercados.json";
+import { leerMetaRaw, parsearMeta, separarNombre } from "@/data/nichos";
 
 const registro = registroJson as Registro;
+
+// localStorage as an external store: SSR snapshot is null, the browser reads it.
+function suscribirStorage(cb: () => void) {
+  window.addEventListener("storage", cb);
+  return () => window.removeEventListener("storage", cb);
+}
 
 export default function MercadoPage() {
   const { pda } = useParams<{ pda: string }>();
@@ -25,6 +33,12 @@ export default function MercadoPage() {
   const [firma, setFirma] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
+  const metaRaw = useSyncExternalStore(
+    suscribirStorage,
+    () => leerMetaRaw(pda),
+    () => null,
+  );
+  const meta = useMemo(() => parsearMeta(metaRaw), [metaRaw]);
 
   const cargar = useCallback(async () => {
     if (!client) return;
@@ -33,8 +47,20 @@ export default function MercadoPage() {
   }, [client, pda]);
 
   useEffect(() => {
-    cargar().catch((e: unknown) => setAviso(e instanceof Error ? e.message : String(e)));
-  }, [cargar]);
+    if (!client) return;
+    let cancel = false;
+    Promise.resolve()
+      .then(() => client.fetchMarket(new PublicKey(pda)))
+      .then((m) => {
+        if (!cancel) setMarket(m);
+      })
+      .catch((e: unknown) => {
+        if (!cancel) setAviso(e instanceof Error ? e.message : String(e));
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [client, pda]);
 
   const estado = market ? marketState(market) : null;
 
@@ -86,8 +112,30 @@ export default function MercadoPage() {
     }
   }
 
-  const persona = seed ? PERSONAJES[seed.personaje] : null;
-  const pregunta = seed?.pregunta ?? (typeof market?.name === "string" ? market.name : "Mercado");
+  async function resolver(lado: Side) {
+    if (!client) return;
+    setOcupado(true);
+    setAviso(null);
+    try {
+      const sig = await client.send.resolveMarket(new PublicKey(pda), lado);
+      setFirma(sig);
+      await refresh();
+      await cargar();
+    } catch (e) {
+      setAviso(e instanceof Error ? e.message : String(e));
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  const nombreCadena = market ? decodeName(market.name) : "";
+  const partes = separarNombre(nombreCadena);
+  const persona = PERSONAJES[seed?.personaje ?? "adivina"];
+  const pregunta = seed?.pregunta ?? partes?.pregunta ?? (nombreCadena || "Mercado");
+  const paisVolver = seed?.pais ?? partes?.code;
+  const esCreador = !!publicKey && !!market && market.authority.equals(publicKey);
+  const puedeResolver = esCreador && !!estado && estado.expired && !estado.resolved;
+  const esperaResolucion = !!estado && estado.expired && !estado.resolved && !esCreador;
   const puedeOperar =
     status === "ready" && !!balances && balances.sol > 0.001 && !!cotizacion && !ocupado;
 
@@ -95,10 +143,10 @@ export default function MercadoPage() {
     <main className="min-h-screen bg-[#070b14] text-slate-100">
       <header className="mx-auto max-w-3xl px-5 pt-10 pb-6">
         <Link
-          href={seed ? `/pais/${seed.pais}` : "/"}
+          href={paisVolver ? `/pais/${paisVolver}` : "/mapa"}
           className="text-sm text-slate-400 hover:text-amber-300"
         >
-          ← {seed ? "País" : "Mapa"}
+          ← {paisVolver ? "País" : "Mapa"}
         </Link>
         <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">{pregunta}</h1>
       </header>
@@ -144,18 +192,45 @@ export default function MercadoPage() {
           )}
         </div>
 
-        {persona ? (
-          <div className="rounded-3xl border border-fuchsia-500/20 bg-fuchsia-500/5 p-5">
-            <p className={`text-sm font-bold ${persona.color}`}>
-              {persona.emoji} {persona.nombre}
-            </p>
-            <p className="mt-1 text-slate-300">{persona.frase(pregunta)}</p>
-            <p className="mt-2 text-xs text-slate-500">Humor, no consejo. Nadie adivina de verdad.</p>
+        <div className="rounded-3xl border border-fuchsia-500/20 bg-fuchsia-500/5 p-5">
+          <p className={`text-sm font-bold ${persona.color}`}>
+            {persona.emoji} {persona.nombre}
+          </p>
+          <p className="mt-1 text-slate-300">{persona.frase(pregunta)}</p>
+          <p className="mt-2 text-xs text-slate-500">Humor, no consejo. Nadie adivina de verdad.</p>
+        </div>
+
+        {meta ? (
+          <div className="grid gap-2 rounded-3xl border border-slate-800 bg-slate-950/70 p-5">
+            <h2 className="text-lg font-bold">Reglas de esta predicción{meta.nicho ? ` · ${meta.nicho}` : ""}</h2>
+            <ReglasNicho criteria={meta.criteria} voidCondition={meta.voidCondition} fuentes={meta.fuentes} />
           </div>
         ) : null}
 
         <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6">
-          {estado?.resolved ? (
+          {puedeResolver ? (
+            <>
+              <h2 className="text-lg font-bold">Resolver (solo el creador)</h2>
+              <p className="mt-1 text-sm text-slate-400">
+                El mercado cerró. Revisa la fuente y marca el resultado real. Queda registrado en la cadena.
+              </p>
+              <div className="mt-4 flex gap-2">
+                {(["yes", "no"] as const).map((lado) => (
+                  <button
+                    key={lado}
+                    onClick={() => resolver(lado)}
+                    disabled={ocupado}
+                    aria-label={`Resolver: ganó ${lado === "yes" ? "SÍ" : "NO"}`}
+                    className="flex-1 rounded-xl bg-amber-400 px-4 py-3 font-black text-slate-950 disabled:opacity-40"
+                  >
+                    {ocupado ? "Firmando…" : lado === "yes" ? "Ganó SÍ" : "Ganó NO"}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : esperaResolucion ? (
+            <p className="text-slate-300">Cerrado. Esperando que el creador lo resuelva.</p>
+          ) : estado?.resolved ? (
             <>
               <h2 className="text-lg font-bold">Mercado resuelto</h2>
               <p className="mt-1 text-sm text-slate-400">

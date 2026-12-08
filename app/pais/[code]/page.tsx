@@ -9,6 +9,9 @@ import { PROGRAM_ID, RPC, USDC_MINT } from "@/lib/config";
 import { MERCADOS_SEED, PAISES, type Registro } from "@/lib/mercados";
 import { marketState, fetchMarkets } from "@/lib/pm-amm-helpers";
 import registroJson from "@/data/mercados.json";
+import { esCodigo, type PrediccionGente } from "@/data/nichos";
+import { CrearPrediccion } from "@/components/CrearPrediccion";
+import { PrediccionesGente } from "@/components/PrediccionesGente";
 
 type Estado = { pda: string; precio: number; resuelto: boolean; fin: Date } | { pda: string; error: string };
 
@@ -22,6 +25,7 @@ export default function PaisPage() {
   );
   const [estados, setEstados] = useState<Record<string, Estado>>({});
   const [cargando, setCargando] = useState(true);
+  const [nuevas, setNuevas] = useState<PrediccionGente[]>([]);
 
   useEffect(() => {
     let cancel = false;
@@ -67,33 +71,45 @@ export default function PaisPage() {
     };
   }, [seeds, registro]);
 
-  if (!pais) {
+  if (!pais || !esCodigo(pais.code)) {
     return (
       <main className="min-h-screen bg-[#070b14] p-8 text-slate-100">
         <p>País desconocido.</p>
-        <Link href="/" className="text-amber-400">
+        <Link href="/mapa" className="text-amber-400">
           Volver al mapa
         </Link>
       </main>
     );
   }
 
+  const codigo = pais.code;
+
   return (
     <main className="min-h-screen bg-[#070b14] text-slate-100">
       <header className="mx-auto max-w-4xl px-5 pt-10 pb-6">
-        <Link href="/" className="text-sm text-slate-400 hover:text-amber-300">
+        <Link href="/mapa" className="text-sm text-slate-400 hover:text-amber-300">
           ← Mapa
         </Link>
         <h1 className="mt-3 text-4xl font-black">
           {pais.bandera} {pais.nombre}
         </h1>
         <p className="mt-2 text-slate-300">
-          Lo que la gente de aquí sabe. Moneda local: {pais.moneda}. Mercados sobre pm-AMM
-          (devnet).
+          🎱 Bola 8: lo que la gente de aquí sabe. Moneda local: {pais.moneda}. Mercados sobre
+          pm-AMM (devnet).
         </p>
       </header>
 
+      <section className="mx-auto grid max-w-4xl gap-4 px-5 pb-10">
+        <CrearPrediccion
+          code={codigo}
+          nombrePais={pais.nombre}
+          onCreado={(p) => setNuevas((prev) => [p, ...prev.filter((x) => x.pda !== p.pda)])}
+        />
+        <PrediccionesGente code={codigo} nuevas={nuevas} />
+      </section>
+
       <section className="mx-auto grid max-w-4xl gap-4 px-5 pb-16">
+        <h2 className="text-2xl font-black">Mercados destacados</h2>
         {seeds.map((s) => {
           const e = estados[s.id];
           const pda = e && "pda" in e ? e.pda : "";

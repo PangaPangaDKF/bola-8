@@ -7,6 +7,7 @@ import {
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
 import { billeteraConstructora, conexionDevnet } from "@/lib/server/builder";
+import { clientIp, rateLimit } from "@/lib/server/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -18,6 +19,14 @@ const ultimo = new Map<string, number>();
 let entregado = 0;
 
 export async function POST(req: Request) {
+  const limite = rateLimit(`sponsor:${clientIp(req)}`, 5, 60_000);
+  if (!limite.ok) {
+    return NextResponse.json(
+      { error: "demasiadas solicitudes, espera un momento" },
+      { status: 429, headers: { "Retry-After": String(limite.retryAfterSec) } },
+    );
+  }
+
   const kp = billeteraConstructora();
   if (!kp) return NextResponse.json({ error: "patrocinador no configurado" }, { status: 503 });
 
