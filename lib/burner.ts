@@ -28,7 +28,7 @@ import bs58 from "bs58";
 export const DEVNET = {
   rpc: "https://api.devnet.solana.com",
   programId: new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"),
-  usdcMint: new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ"), // mUSDC, 6 dp
+  usdcMint: new PublicKey("BBooKMzKgi7aKe78Tz7Jaw7aeWs44fscDuAsQNkfGtAp"), // mUSDC, 6 dp
   // The public pm-AMM faucet is down (HTTP 500 + CORS, 2026-12-08); our /api/sponsor route tops wallets up.
   // Set NEXT_PUBLIC_PMAMM_FAUCET_URL to use it again.
   faucetUrl: process.env.NEXT_PUBLIC_PMAMM_FAUCET_URL ?? "",
@@ -153,5 +153,18 @@ export function keypairWallet(kp: Keypair) {
 /** A pm-AMM client that signs with the burner. */
 export function createBurnerClient(connection: Connection, kp: Keypair): PmAmmClient {
   const provider = new AnchorProvider(connection, keypairWallet(kp), { commitment: "confirmed" });
+  return PmAmmClient.fromProvider(provider, DEVNET.programId, DEVNET.usdcMint);
+}
+
+/** Minimal Anchor wallet shape a browser wallet (Phantom, Solflare via wallet-adapter) provides. */
+export type WalletFirmante = {
+  publicKey: PublicKey;
+  signTransaction<T extends Transaction | VersionedTransaction>(tx: T): Promise<T>;
+  signAllTransactions<T extends Transaction | VersionedTransaction>(txs: T[]): Promise<T[]>;
+};
+
+/** A pm-AMM client that signs with a connected browser wallet (popup per transaction). */
+export function createWalletClient(connection: Connection, wallet: WalletFirmante): PmAmmClient {
+  const provider = new AnchorProvider(connection, wallet, { commitment: "confirmed" });
   return PmAmmClient.fromProvider(provider, DEVNET.programId, DEVNET.usdcMint);
 }

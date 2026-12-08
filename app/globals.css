@@ -309,3 +309,33 @@ body {
 .font-mono {
   font-variant-numeric: tabular-nums;
 }
+
+/* Wallet-adapter connect button, restyled as a Bola 8 pill (its default is a flat purple box). */
+.caja-billetera .wallet-adapter-button {
+  height: auto;
+  min-height: 2.5rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  line-height: 1;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  box-shadow: 0 3px 0 var(--color-noche);
+}
+.caja-billetera .wallet-adapter-button:not([disabled]):hover {
+  background: var(--color-deep);
+}
+.caja-billetera .wallet-adapter-button-start-icon {
+  width: 20px;
+  height: 20px;
+}
+.caja-billetera-cabecera .wallet-adapter-button {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-deep);
+}
+.caja-billetera-cabecera .wallet-adapter-button:not([disabled]):hover {
+  background: var(--color-sun);
+}

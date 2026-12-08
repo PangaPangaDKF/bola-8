@@ -48,7 +48,7 @@ export function ReglasNicho({ criteria, voidCondition, fuentes }: { criteria: st
 function traducirError(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e);
   const m = msg.toLowerCase();
-  if (m.includes("insufficient") || m.includes("0x1")) return "Saldo insuficiente de SOL o mUSDC de prueba.";
+  if (m.includes("insufficient") || m.includes("0x1")) return "Saldo insuficiente de SOL o USDC de prueba.";
   if (m.includes("blockhash") || m.includes("timeout") || m.includes("fetch") || m.includes("429"))
     return "La red devnet no respondió a tiempo. Intenta de nuevo en unos segundos.";
   return `No se pudo crear la adivinanza: ${msg}`;
@@ -106,7 +106,7 @@ function PanelCrear({ code, nombrePais, onCreado, onCerrar }: PanelProps) {
       }
       if (balances.sol < SOL_MINIMO) throw new Error("insufficient SOL");
       if (balances.usdc < liquidez) {
-        setError(`Necesitas ${liquidez} mUSDC de prueba y tienes ${balances.usdc.toFixed(2)}. Baja la liquidez o espera la recarga.`);
+        setError(`Necesitas ${liquidez} USDC de prueba y tienes ${balances.usdc.toFixed(2)}. Baja la liquidez o espera la recarga.`);
         return;
       }
       const durationSecs = Math.max(300, duracion);
@@ -201,7 +201,7 @@ function PanelCrear({ code, nombrePais, onCreado, onCerrar }: PanelProps) {
           <input type="range" min={5} max={95} step={5} value={probPct} onChange={(e) => setProbPct(Number(e.target.value))} className="min-h-11 w-full cursor-pointer accent-deep" />
         </label>
         <label className="grid gap-1.5 text-sm font-bold text-ink">
-          <span>Liquidez (mUSDC, 10–100)</span>
+          <span>Liquidez (USDC, 10–100)</span>
           <input type="number" min={10} max={100} step={1} value={liquidez} onChange={(e) => setLiquidez(Number(e.target.value))} className="campo min-h-11 font-mono font-normal" />
         </label>
       </div>

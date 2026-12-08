@@ -1,86 +1,86 @@
 {
-  "ve-luz-maracaibo": {
-    "pda": "DMqeiTN4yP4TBZQTC4E8kcZxjhbi4sSLWEbU5KBE9ijr",
-    "signature": "UNnhwwCFADQ3ShiMRkwYy1C5xTrdC96EV4yTbQ8misBNBJCnDAXCigg5nXkmm8EGZ2VZpjUTJbGun8Y8v3Mr8Pj",
-    "endTs": 1797306461,
-    "creado": "2026-12-08T03:47:41.604Z"
-  },
-  "ve-dolar-mes": {
-    "pda": "6Vd4iihKp9oWaG2YGFG8QvSFjFPJivFowDwCE1u1ihkW",
-    "signature": "4EzmFkpb2zKCvQQ2xx3boT7ZsF6zoo8HcsnmAKJvu2h8Gmdp1nsvgyJv28g2zoVTr1EEsGsjcooEnmojc2FWcCHN",
-    "endTs": 1799293664,
-    "creado": "2026-12-08T03:47:44.050Z"
-  },
-  "co-cucuta-3am": {
-    "pda": "9rYBn2wqG8yBK2wCH2prh28kgrDHn3d1NXnpsjUBJh4v",
-    "signature": "Gj9MSTNvw664rzocNuS23QfFn4g96y9pEzm5gAccjEZbv7CpF8soZgtkW56Dd8ZSMEJaNnFwtjNUz913J8jZzDH",
-    "endTs": 1797911266,
-    "creado": "2026-12-08T03:47:46.176Z"
-  },
-  "co-futbol": {
-    "pda": "BgGsQQgA46W3MunzH1ec9JfkFWpLbraNKys7hSdR3icF",
-    "signature": "5kmAEB8SJuVRDZN2zZsTo3QQMjRW2XTXFKqCSwB85ah8xxUsexXLaZ2mBQSVfSXAmN7HYEB6s1GmSYGVjQKC5HeL",
-    "endTs": 1797306468,
-    "creado": "2026-12-08T03:47:48.260Z"
-  },
-  "ar-dolar-mes": {
-    "pda": "3X94UDDZtmqUZqj7f4TMXzapoZJh1sMtsCxDA7YgEfUa",
-    "signature": "5phFvYRk56WT2yatiwAhdnfBDfkgkNNLat1vaHaUCa4vRTBFhFBsqQS2wqzHrJqfHmAHHBx9Dgoaztm2DiwQS5rA",
-    "endTs": 1799293670,
-    "creado": "2026-12-08T03:47:50.380Z"
-  },
-  "ar-boca": {
-    "pda": "5955DdDiBHTLUygLtNcZvjvc2nprLzCmsaxJPjUzGaXq",
-    "signature": "4JrnrhevbbekFGP2DKUoSh81oZSZ1WiEowAMDbDnA8GsxN1GwQBCEE1Trv76pPgMarhUwkV8PJMH1y8YLFUpH1yB",
-    "endTs": 1797911272,
-    "creado": "2026-12-08T03:47:52.349Z"
-  },
-  "global-calvicie": {
-    "pda": "2ipvGjrW1Q8MpbKv926zLXVx5FQMXVez7ymTVEaygNtb",
-    "signature": "5zHL9hnEXEx4uR1VN6hcySsqg4Lq2y1p4s9oLxkerFF5PqnQdGc4djXxRuHHGm4Sbv57zuhoeN1TVY1zDxJDRQDs",
-    "endTs": 1828237674,
-    "creado": "2026-12-08T03:47:54.380Z"
-  },
-  "global-microplasticos": {
-    "pda": "H6Rdga7yspgcnX3uDaGN2ptnPiwkS5DeLY7LyZWrUddP",
-    "signature": "Z5QBV8ydK5BAGmcrkiPTQYMCoN7gGmpeGyDfsL69Rqv77dYybC3FNJXxUYquKJNCmRipfrp5rGCW8PXQVPtx2DX",
-    "endTs": 1812253676,
-    "creado": "2026-12-08T03:47:56.447Z"
-  },
-  "global-sol-15m": {
-    "pda": "9kCSbAC1gaiBooF37sEdYaD51WkpqnBwJ3SdfFwT6KHg",
-    "signature": "Pp6ED7emeKfyfvdRcXmDMr9wVR94dRbhGJcEaeh6TomQKqtveDkdWoMsfCBkqf3EVryk4yT5e5T8ze8WpBTipSv",
-    "endTs": 1796702578,
-    "creado": "2026-12-08T03:47:58.463Z"
-  },
   "ve-luz-nochebuena": {
-    "pda": "7JYSqC638T56vGwtdaoHLUTdeHwKqPQHohKu5Z7KPP7Y",
-    "signature": "589Hd15SQdmPzTGfye3LY1kGpo2J5HJMCKwz9mSm2qquoDvP9rgYQHnJxyVzmhmGeNUiFmDR1DgXupPsk2ctx74Z",
-    "endTs": 1798218243,
-    "creado": "2026-12-08T17:04:03.243Z"
+    "pda": "5cdG5gYkmatFiptKSBjfZwEkfUrNVSAkbPY5CkkLtBcK",
+    "signature": "2KpoDyVp5UBABwkfiwXg876xXMbWvdWDp7JYJgqYd5HgPii6oq7uoV4H7FCrWxQ4nQqBzituCNjaGPEuZEXHbsMh",
+    "endTs": 1798224105,
+    "creado": "2026-12-08T18:41:45.386Z"
   },
   "ve-apagon-24": {
-    "pda": "5mv9jLqWSvqtqZzmJhp7UJmuJk5KDsKTXqL5Tra7MYka",
-    "signature": "58DJdprmUCwyAjzftaxeKZEUwFpyXSiyS6vtU79Ru6rWkfVMBkamtPWmbW9PyawhKH8TU4m8qrFkNSqqxD6pgoue",
-    "endTs": 1798131846,
-    "creado": "2026-12-08T17:04:06.037Z"
+    "pda": "ApTZyjTsCw9HdWAyLfiZFtXBoj3AxqMSdH39tyjGy3Xo",
+    "signature": "2TPFdSoKJ8fywe9EUKF7aSMREc3BxBJS6w5aV1gfvNUsFQaCwhWpa3UVShrca9hDhxUrcEcarmbRQ7EktdbS2MyC",
+    "endTs": 1798137706,
+    "creado": "2026-12-08T18:41:46.989Z"
   },
   "ve-hallacas-luz": {
-    "pda": "RPtprpHqLyK5cs2p4KdBpZ2FgMv2dLPVKVWpLKcGhMF",
-    "signature": "kgXWk5UbA2ArwzFV1chcVMQserTR3Mx1V3cAdjiwoMa8MYo6LBKa3JojZ6dbjXS2aLKhQvLVoic3WR2CjaG2vps",
-    "endTs": 1798218247,
-    "creado": "2026-12-08T17:04:07.622Z"
+    "pda": "9UCNK5JPhKUsJs3MK6jn8xUngjk7kv5b83FDoShBfUKr",
+    "signature": "5uxpatY2fieLTADCJ7yBScvwNUH4Xd5dgdubEnTHv5siATHNHQxSWuaKMmwEA1YLhKqDhNHRdTBZnknupZ8z1hTU",
+    "endTs": 1798224108,
+    "creado": "2026-12-08T18:41:48.881Z"
   },
   "ve-nino-planta": {
-    "pda": "AwrQdh2sdpV33mR8WvUFxxL6x3GtfAdsPZkFy6zXuPDp",
-    "signature": "3Xo4jb9gVdDoeJiAgMDoNWueEt94sgcdgjV97uvBjNVunLZNV39hC1bTe3BMnnw9mpy9RVJSSW4KX6DxrNZ4wjN5",
-    "endTs": 1798304649,
-    "creado": "2026-12-08T17:04:09.887Z"
+    "pda": "6Lb3cdNU82bHw6c2DPi8WpxSZgCpt6TnnUoekwdWfcoY",
+    "signature": "5oxXtZYtxdpV8St5i8XP9YqHGC4cYN5HnaKLnnt414zeynoSsyanLNFJkRiYyCbX6vphmQgYxB6kgYph2wjAGGN6",
+    "endTs": 1798310510,
+    "creado": "2026-12-08T18:41:50.503Z"
   },
   "ve-canonazo-luz": {
-    "pda": "9ctnGhos5Ey12MSJQkCvSH8hFK7CfrqMJR7efuy2AxLF",
-    "signature": "4aEtWC542GE4NeVcwySkse7Qgv7H93G7mcZS4bh1PvnvFMmpUAfCVGesACca7zP4WVwbBB1ZhNauCvX5YYUp1Ppz",
-    "endTs": 1798823051,
-    "creado": "2026-12-08T17:04:11.634Z"
+    "pda": "BcfTm9kUHhTt3X8ymHpDdXn4bPMdbGnSJAa2qGxgu9f5",
+    "signature": "5Buvjw9kGvHNjXfGBA245xQLPEy7jyCBft56BPcb4FreC4TCVV2dKcPZSgA81LBh5GfdFZ9oScocehSedP74bmK3",
+    "endTs": 1798828912,
+    "creado": "2026-12-08T18:41:52.373Z"
+  },
+  "ve-luz-maracaibo": {
+    "pda": "37Tr4y5tCth5jB85rRo2ojWskndYha8KGwUSRBa5zoG2",
+    "signature": "M73U5GPBtGZuyeTdsD4TbDdioXo5TNdf3MbTYXoXNKQhrBfweNThoAZ6WVmd261UDm6BundRytiVWV29ktSDgiu",
+    "endTs": 1797360113,
+    "creado": "2026-12-08T18:41:53.977Z"
+  },
+  "ve-dolar-mes": {
+    "pda": "4sY2KqwZCgvnZYukWxUGE8tiK45a6f3vTriq7LzKKsNH",
+    "signature": "3G18y4zDMf74YzbADQsweJGuyGDN1Yw4jFonm9xe9iQAzJMueua2K5LiZarNYFNdPkNyNVFWqXc5jHzj9xza9C4c",
+    "endTs": 1799347315,
+    "creado": "2026-12-08T18:41:55.877Z"
+  },
+  "co-cucuta-3am": {
+    "pda": "536WfntbnvVFRmdARVdrYXT2EN6AadgSMpZzo3Lypgsk",
+    "signature": "67ASS5PV8JpPwNcFNoihPSHjV6ttpnFxCQXbjjUncJDgvJo9GRZTcYBS2SaymTiE7sY1kEj1oh3EhnzFgMMKpCTg",
+    "endTs": 1797964917,
+    "creado": "2026-12-08T18:41:57.513Z"
+  },
+  "co-futbol": {
+    "pda": "J97bYtpWRsMhHr7MSWEk4RMU667ynH2U1y8Py1TvaVta",
+    "signature": "57sv2ogarueipbUfcG1ugcHuodC1qpgsyvTauJaxHa4Yfc8rS3tM1WtX9MAEMfgqgaq5WTL3QocWrV4NbdnsXVEx",
+    "endTs": 1797360119,
+    "creado": "2026-12-08T18:41:59.888Z"
+  },
+  "ar-dolar-mes": {
+    "pda": "DFQYjxSmX8oXto3WnUAUA5z7UaFHXFAyz8WNnTF34egQ",
+    "signature": "39ijgnDizCK2bv5hCDKAEJ6ogjzgZBGdm1sLvbFAY6fq5SZAMXR8ZWtQfHyPeTxpLbxGek8HUk6iVuu9aPndm2ox",
+    "endTs": 1799347321,
+    "creado": "2026-12-08T18:42:01.469Z"
+  },
+  "ar-boca": {
+    "pda": "Fu5tJESLrYWYFCVAXtuf6CDCo2GC69HYgPQAF6ePT7mn",
+    "signature": "8wnsnmmEEvkr3gPQR9AfWDrCVDBghxjuUPGRfjhu46UwTQiEr57x8ewog4wCm7BSba5HMHHDermiFbSM16WHoKA",
+    "endTs": 1797964923,
+    "creado": "2026-12-08T18:42:03.369Z"
+  },
+  "global-calvicie": {
+    "pda": "iY3cUdKg3dLcrYXSmdfqfjmremUKwAiF15yqJvhJGqZ",
+    "signature": "5ykL1jfTahtr3WEjdZ6UTzUqqqiHDUi89XB7NQ5FTqBJ8gph9p69q9LibaCbe8qyADedvCj9e2vDoBspRQ8ZBePb",
+    "endTs": 1828291325,
+    "creado": "2026-12-08T18:42:05.201Z"
+  },
+  "global-microplasticos": {
+    "pda": "C9j24poiYxDDd9ufWTe1sJDMer6viCg721m6DHgMCxmF",
+    "signature": "44N3cwmouawEqY5cVU9J3AkJpFM4o8hMyWEHJhHiSMKevH1yS6YxTxfz6KLzcGAnzx45FQiGPaZnpHR3qRh7RwUk",
+    "endTs": 1812307326,
+    "creado": "2026-12-08T18:42:06.839Z"
+  },
+  "global-sol-15m": {
+    "pda": "JE6xmMM9fJHwP832xJ2w2HAfzEuDo74c9RXb6HhLfmn4",
+    "signature": "3wMYf6yK2DNRENEb4U2jZDNXiyKEdBmo3NiX4rso3Z5BYKT4ee81edJnxgWqxQRRGW5cWRoU3td25TzYiKMCvRhZ",
+    "endTs": 1796756228,
+    "creado": "2026-12-08T18:42:08.390Z"
   }
 }

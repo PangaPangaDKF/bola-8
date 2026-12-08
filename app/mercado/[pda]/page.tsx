@@ -26,7 +26,7 @@ function suscribirStorage(cb: () => void) {
 export default function MercadoPage() {
   const { pda } = useParams<{ pda: string }>();
   const seed = useMemo(() => seedPorPda(pda, registro), [pda]);
-  const { client, publicKey, balances, status, error: walletError, refresh } = useDemoWallet();
+  const { client, publicKey, balances, status, error: walletError, refresh, tipo } = useDemoWallet();
   const [market, setMarket] = useState<MarketAccount | null>(null);
   const [cantidad, setCantidad] = useState(5);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -123,7 +123,7 @@ export default function MercadoPage() {
             <span>{codigoPais ? "País" : "Mapa"}</span>
           </Link>
         </div>
-        <BarraBilletera publicKey={publicKey} balances={balances} status={status} error={walletError} />
+        <BarraBilletera publicKey={publicKey} balances={balances} status={status} error={walletError} tipo={tipo} />
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
@@ -198,7 +198,7 @@ export default function MercadoPage() {
           ) : (
             <>
               <h2 className="font-display text-lg tracking-tight text-ink">Adivina SÍ</h2>
-              <label className="mt-3 block text-sm font-bold text-ink" htmlFor="cantidad">Cuánto pones (mUSDC)</label>
+              <label className="mt-3 block text-sm font-bold text-ink" htmlFor="cantidad">Cuánto pones (USDC de prueba)</label>
               <input id="cantidad" type="number" min={1} max={balances?.usdc ?? 1000} step={1} value={cantidad} onChange={(e) => { setCantidad(Number(e.target.value)); setConfirmando(false); }} className="campo mt-1.5 min-h-11 font-mono text-lg font-medium" />
               <div className="mt-2.5 flex gap-2" role="group" aria-label="Sumar monto rápido">
                 {[1, 5, 10].map((inc) => (
@@ -210,7 +210,7 @@ export default function MercadoPage() {
                   <dt className="text-muted">Recibes (aprox.)</dt>
                   <dd className="text-right font-mono font-medium text-up">{(cotizacion.out / 1_000_000).toFixed(4)} SÍ</dd>
                   <dt className="text-muted">Comisión incluida</dt>
-                  <dd className="text-right font-mono text-ink">{(cotizacion.fee / 1_000_000).toFixed(4)} mUSDC</dd>
+                  <dd className="text-right font-mono text-ink">{(cotizacion.fee / 1_000_000).toFixed(4)} USDC</dd>
                   <dt className="text-muted">Precio promedio</dt>
                   <dd className="text-right font-mono text-ink">{cotizacion.out > 0 ? ((cantidad * 1_000_000) / cotizacion.out * 100).toFixed(1) : "—"}¢</dd>
                 </dl>

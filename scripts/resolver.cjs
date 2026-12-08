@@ -9,7 +9,7 @@ const { PmAmmClient } = require("@pm-amm/sdk");
 
 const RPC = process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
-const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
+const USDC_MINT = new PublicKey("BBooKMzKgi7aKe78Tz7Jaw7aeWs44fscDuAsQNkfGtAp");
 const WALLET = process.env.BUILDER_WALLET_PATH || "/mnt/wsl/trabajo/la-calle-sabe/smoke/devnet-wallet.json";
 
 async function main() {

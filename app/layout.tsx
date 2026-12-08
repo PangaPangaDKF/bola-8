@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Bungee, DM_Mono } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
 import { Cinta } from "@/components/Cinta";
+import { ProveedorBilletera } from "@/components/ProveedorBilletera";
 import "./globals.css";
 
 // Type pairing taken from predictfully.app: a chunky display face, Archivo for text, DM Mono for numbers.
@@ -28,9 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${bungee.variable} ${archivo.variable} ${dmMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-ice text-ink">
-        <Cabecera />
-        <Cinta />
-        {children}
+        <ProveedorBilletera>
+          <Cabecera />
+          <Cinta />
+          {children}
+        </ProveedorBilletera>
       </body>
     </html>
   );

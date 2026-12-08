@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bandera } from "@/components/Bandera";
 import { Bola8Logo } from "@/components/Bola8";
+import { BotonConectar } from "@/components/BarraBilletera";
 
 const PAISES = [
   { code: "VE", nombre: "Venezuela" },
@@ -28,9 +29,9 @@ export function Cabecera() {
             </Link>
           ))}
         </nav>
-        <span className="hidden rounded-full bg-white px-3 py-1.5 text-xs font-bold text-deep shadow-[inset_0_0_0_1.5px_var(--color-line)] sm:inline">
-          Solana devnet
-        </span>
+        <div className="caja-billetera caja-billetera-cabecera hidden sm:block">
+          <BotonConectar />
+        </div>
       </div>
     </header>
   );

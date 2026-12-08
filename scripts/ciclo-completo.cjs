@@ -15,7 +15,7 @@ const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { PmAmmClient } = require("@pm-amm/sdk");
 
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
-const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
+const USDC_MINT = new PublicKey("BBooKMzKgi7aKe78Tz7Jaw7aeWs44fscDuAsQNkfGtAp");
 const FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
 const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
 
