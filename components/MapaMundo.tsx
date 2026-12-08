@@ -103,7 +103,9 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
       {PAISES.map((p) => {
         const c = centro.get(p.code);
         if (!c) return null;
+        // Pin on the country; label nudged so VE and CO (neighbours) never overlap.
         const [x, y] = p.code === "AR" ? [c[0] + 6, c[1] - 40] : c;
+        const [dx, dy] = ({ VE: [62, 18], CO: [-58, 10], AR: [0, 0] } as Record<string, [number, number]>)[p.code] ?? [0, 0];
         const n = conteo[p.code];
         const texto = n ? `${p.nombre} · ${n}` : p.nombre;
         const ancho = texto.length * 8.6 + 22;
@@ -120,8 +122,8 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
                 transition: "transform 200ms cubic-bezier(0.34,1.56,0.64,1)",
               }}
             >
-              <rect x={x - ancho / 2} y={y - 44} width={ancho} height="26" rx="13" fill="#fff" stroke="#0b2545" strokeWidth="1.5" />
-              <text x={x} y={y - 26.5} textAnchor="middle" fontSize="12" fill="#0b2545" style={{ fontFamily: "var(--font-bungee), system-ui, sans-serif" }}>
+              <rect x={x + dx - ancho / 2} y={y + dy - 44} width={ancho} height="26" rx="13" fill="#fff" stroke="#0b2545" strokeWidth="1.5" />
+              <text x={x + dx} y={y + dy - 26.5} textAnchor="middle" fontSize="12" fill="#0b2545" style={{ fontFamily: "var(--font-bungee), system-ui, sans-serif" }}>
                 {texto}
               </text>
             </g>

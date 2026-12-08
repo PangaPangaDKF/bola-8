@@ -38,7 +38,7 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
   }
 
   const bola = (
-    <svg viewBox="0 0 200 200" width={tamano} height={tamano} aria-hidden="true" className="block">
+    <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true" className="block">
       <defs>
         <radialGradient id={`cuerpo-${id}`} cx="38%" cy="32%" r="70%">
           <stop offset="0%" stopColor="#4a5160" />
@@ -91,14 +91,14 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
   );
 
   return (
-    <div className={`relative inline-flex flex-col items-center ${className}`}>
-      <div className="anim-flotar">
+    <div className={`relative inline-flex flex-col items-center ${className}`} style={{ width: `min(${tamano}px, 64vw)` }}>
+      <div className="anim-flotar w-full">
         {interactiva ? (
           <button
             type="button"
             onClick={agitar}
             aria-label="Agitar la Bola 8 para recibir una respuesta"
-            className={`rounded-full focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-sky ${sacudiendo ? "anim-sacudir" : ""}`}
+            className={`block w-full rounded-full focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-sky ${sacudiendo ? "anim-sacudir" : ""}`}
             style={{ transformOrigin: "50% 80%" }}
           >
             {bola}
@@ -110,7 +110,7 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
       <div
         aria-hidden="true"
         className="mt-2 h-4 rounded-[50%] bg-noche/25 blur-[6px]"
-        style={{ width: tamano * 0.55 }}
+        style={{ width: "55%" }}
       />
       {interactiva && (
         <p aria-live="polite" className="sr-only">

@@ -1,44 +1,51 @@
 import Link from "next/link";
 import seeds from "@/data/seeds.json";
+import { Bandera } from "@/components/Bandera";
 
-const PAISES_LANDING = [
-  { code: "VE", nombre: "Venezuela", bandera: "🇻🇪" },
-  { code: "CO", nombre: "Colombia", bandera: "🇨🇴" },
-  { code: "AR", nombre: "Argentina", bandera: "🇦🇷" },
+export const PAISES_LANDING = [
+  { code: "VE", nombre: "Venezuela", tema: "Luz, dólar y béisbol" },
+  { code: "CO", nombre: "Colombia", tema: "TRM, Liga BetPlay y la calle" },
+  { code: "AR", nombre: "Argentina", tema: "Dólar MEP, IPC y fútbol" },
 ] as const;
 
+export function conteoPorPais(): Record<string, number> {
+  const c: Record<string, number> = {};
+  for (const s of seeds) if (s.pais !== "GLOBAL") c[s.pais] = (c[s.pais] ?? 0) + 1;
+  return c;
+}
+
+/** Country cards next to the map on the home page. */
 export function LandingPaises() {
+  const conteo = conteoPorPais();
   return (
-    <section aria-labelledby="paises-titulo" className="mx-auto max-w-6xl px-5 py-10">
-      <h2 id="paises-titulo" className="text-2xl font-black tracking-tight sm:text-3xl">
-        Tres países, una bola
-      </h2>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-        {PAISES_LANDING.map((p) => {
-          const ejemplo = seeds.find((s) => s.pais === p.code);
-          return (
-            <li key={p.code}>
-              <Link
-                href={`/pais/${p.code}`}
-                className="flex h-full flex-col rounded-3xl border border-slate-800 bg-slate-950/60 p-5 transition hover:border-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+    <ul className="grid gap-4">
+      {PAISES_LANDING.map((p, i) => {
+        const ejemplo = seeds.find((s) => s.pais === p.code);
+        return (
+          <li key={p.code} className="anim-entrar" style={{ animationDelay: `${120 + i * 80}ms` }}>
+            <Link
+              href={`/pais/${p.code}`}
+              className="tarjeta tarjeta-viva group flex items-center gap-4 p-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky sm:p-5"
+            >
+              <Bandera code={p.code} className="h-11 w-16" />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline gap-2">
+                  <span className="font-display text-lg text-ink">{p.nombre}</span>
+                  <span className="font-mono text-xs text-muted">{conteo[p.code] ?? 0} abiertos</span>
+                </span>
+                <span className="block text-sm text-muted">{p.tema}</span>
+                {ejemplo ? <span className="mt-1 block truncate text-sm font-semibold text-deep">“{ejemplo.pregunta}”</span> : null}
+              </span>
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sun font-display text-ink shadow-[0_3px_0_var(--color-sun-line)] transition-transform duration-200 group-hover:translate-x-1"
               >
-                <span className="text-4xl" role="img" aria-label={`Bandera de ${p.nombre}`}>
-                  {p.bandera}
-                </span>
-                <span className="mt-3 text-lg font-bold text-slate-100">{p.nombre}</span>
-                {ejemplo ? (
-                  <span className="mt-2 text-sm leading-relaxed text-slate-300">
-                    “{ejemplo.pregunta}”
-                  </span>
-                ) : null}
-                <span className="mt-4 text-sm font-semibold text-amber-400">
-                  Ver mercados →
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+                →
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
