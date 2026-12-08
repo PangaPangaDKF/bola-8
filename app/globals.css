@@ -4,27 +4,284 @@
 @source "../components";
 @source "../lib";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Bola 8 design system. Visual language taken from predictfully.app's own CSS (2026-12-08):
+ * navy ink, ice background, sky header, "sun" yellow buttons with a hard bottom shadow, white rounded
+ * cards, chunky display type, mono numbers. Motion follows the LottieFiles motion-design skill:
+ * Playful archetype (150-300 ms, ease-out-back overshoot), entrances 30-50% longer than exits,
+ * one signature easing, reduced-motion respected.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0b2545;
+  --color-ink-2: #13315c;
+  --color-noche: #061528;
+  --color-muted: #4a6380;
+  --color-ice: #f1f7fc;
+  --color-line: #d5e5f2;
+  --color-sky: #6db6eb;
+  --color-deep: #1e5a96;
+  --color-sun: #ffc83d;
+  --color-sun-line: #c28400;
+  --color-up: #1f7a4d;
+  --color-up-soft: #e3f4ea;
+  --color-down: #b42318;
+  --color-down-soft: #fdecea;
+  --color-violet: #b58cff;
+
+  --font-display: var(--font-bungee);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-dm-mono);
+
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f1f7fc;
+  --foreground: #0b2545;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer components {
+  /* Buttons: pill + hard bottom shadow that collapses on press (game feel). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+    transition:
+      transform 120ms var(--ease-out-soft),
+      box-shadow 120ms var(--ease-out-soft),
+      background-color 150ms ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+  .btn-sol {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: 0 4px 0 var(--color-sun-line);
+  }
+  .btn-sol:hover:not(:disabled) {
+    background: #ffd15e;
+  }
+  .btn-sol:active:not(:disabled) {
+    box-shadow: 0 2px 0 var(--color-sun-line);
+  }
+  .btn-tinta {
+    background: var(--color-ink);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--color-noche);
+  }
+  .btn-tinta:active:not(:disabled) {
+    box-shadow: 0 2px 0 var(--color-noche);
+  }
+  .btn-blanco {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-line),
+      0 4px 0 var(--color-line);
+  }
+  .btn-blanco:active:not(:disabled) {
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-line),
+      0 2px 0 var(--color-line);
+  }
+  .btn-si {
+    background: var(--color-up-soft);
+    color: var(--color-up);
+    box-shadow:
+      inset 0 0 0 1.5px #b7e2c8,
+      0 3px 0 #b7e2c8;
+  }
+  .btn-no {
+    background: var(--color-down-soft);
+    color: var(--color-down);
+    box-shadow:
+      inset 0 0 0 1.5px #f5c2bd,
+      0 3px 0 #f5c2bd;
+  }
+
+  /* Cards: white, rounded, soft navy shadow; lift a little on hover. */
+  .tarjeta {
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      0 10px 28px rgb(11 37 69 / 0.08);
+  }
+  .tarjeta-viva {
+    transition:
+      transform 200ms var(--ease-out-soft),
+      box-shadow 200ms var(--ease-out-soft);
+  }
+  .tarjeta-viva:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 0 0 1px var(--color-sky),
+      0 16px 36px rgb(11 37 69 / 0.14);
+  }
+
+  /* Small uppercase label in the display face. */
+  .etiqueta {
+    font-family: var(--font-bungee), system-ui, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Probability bar: green YES share over a red NO track. */
+  .barra {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-down-soft);
+    overflow: hidden;
+  }
+  .barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2f9e66, var(--color-up));
+    transition: width 600ms var(--ease-out-soft);
+  }
+
+  /* Form fields. */
+  .campo {
+    width: 100%;
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 0.7rem 1rem;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+    outline: none;
+    transition: box-shadow 150ms ease;
+  }
+  .campo:focus {
+    box-shadow: inset 0 0 0 2px var(--color-sky);
+  }
+}
+
+/* ---- motion ------------------------------------------------------------- */
+@keyframes b8-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes b8-flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+@keyframes b8-sacudir {
+  0% {
+    transform: rotate(0) translateX(0);
+  }
+  20% {
+    transform: rotate(-14deg) translateX(-10px);
+  }
+  40% {
+    transform: rotate(11deg) translateX(9px);
+  }
+  60% {
+    transform: rotate(-7deg) translateX(-6px);
+  }
+  80% {
+    transform: rotate(4deg) translateX(3px);
+  }
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+}
+@keyframes b8-revelar {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes b8-pulso {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes b8-brillo {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.anim-entrar {
+  animation: b8-entrar 420ms var(--ease-out-soft) both;
+}
+.anim-flotar {
+  animation: b8-flotar 5s ease-in-out infinite;
+}
+.anim-sacudir {
+  animation: b8-sacudir 520ms var(--ease-out-soft);
+}
+.anim-revelar {
+  animation: b8-revelar 380ms var(--ease-pop) both;
+}
+.anim-pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: b8-pulso 1.8s var(--ease-out-soft) infinite;
+}
+.anim-brillo {
+  animation: b8-brillo 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-entrar,
+  .anim-flotar,
+  .anim-sacudir,
+  .anim-revelar,
+  .anim-pulso,
+  .anim-brillo,
+  .tarjeta-viva,
+  .btn {
+    animation: none !important;
+    transition: none !important;
+  }
 }
