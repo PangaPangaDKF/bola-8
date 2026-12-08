@@ -34,6 +34,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   const [error, setError] = useState<string | null>(null);
 
   // localStorage only exists in the browser: create/load after mount (SSR-safe).
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage exists only after mount (SSR-safe load)
   useEffect(() => setKeypair(loadOrCreateBurner(storageKey)), [storageKey]);
 
   const client: PmAmmClient | null = useMemo(
@@ -45,6 +46,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   useEffect(() => {
     if (!keypair) return;
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show "funding" while the async top-up runs
     setStatus("funding");
     ensureFunded(connection, keypair.publicKey).then(({ balances, fund }) => {
       if (cancelled) return;
