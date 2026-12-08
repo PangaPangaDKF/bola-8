@@ -65,9 +65,9 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
               <text
                 key={i}
                 x="100"
-                y={112 - ((arr.length - 1) * 9) / 2 + i * 9}
+                y={113 - ((arr.length - 1) * 10) / 2 + i * 10}
                 textAnchor="middle"
-                fontSize="7.2"
+                fontSize="8.4"
                 fontWeight="700"
                 fill="#fff"
                 style={{ fontFamily: "var(--font-archivo), system-ui, sans-serif", letterSpacing: "0.04em" }}
