@@ -1,0 +1,63 @@
+// Records the REAL Bola 8 flow on the public site as silent 1280x720 b-roll (webm). Burner wallet signs on devnet.
+// Usage: node grabar-demo.cjs <playwright-core> <chromium> <base-url> <market-pda> <outdir>
+const [, , PW, CH, BASE, PDA, OUT] = process.argv;
+const { chromium } = require(PW);
+const fs = require("fs");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch({ executablePath: CH });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: OUT, size: { width: 1280, height: 720 } } });
+  const p = await ctx.newPage();
+  const marcas = [];
+  const t0 = Date.now();
+  const marca = (n) => marcas.push(`${((Date.now() - t0) / 1000).toFixed(1)}s ${n}`);
+  const scroll = async (y, ms = 1200) => { await p.evaluate(([y, ms]) => window.scrollTo({ top: y, behavior: "smooth" }), [y, ms]); await sleep(ms); };
+  // Warm the burner wallet first (funding happens off-camera on a throwaway page).
+  const pre = await ctx.newPage();
+  await pre.goto(`${BASE}/mercado/${PDA}`, { waitUntil: "networkidle" });
+  await pre.waitForFunction(() => { const x = [...document.querySelectorAll("button")].find((b) => /^Adivinar SÍ/.test(b.textContent || "")); return x && !x.disabled; }, null, { timeout: 120000 });
+  await pre.close();
+
+  await p.goto(BASE, { waitUntil: "networkidle" });
+  marca("portada");
+  await sleep(2500);
+  await p.getByRole("button", { name: /bola/i }).first().click({ force: true }).catch(() => {});
+  marca("bola sacudida");
+  await sleep(2600);
+  const mapa = await p.locator("#mapa").boundingBox();
+  await scroll((mapa?.y ?? 700) - 20, 1500);
+  marca("mapa");
+  await sleep(1200);
+  const ve = p.getByRole("link", { name: /Venezuela: ver mercados/ }).first();
+  await ve.hover({ force: true });
+  await sleep(1000);
+  await ve.click({ force: true });
+  await p.waitForURL(/\/pais\/VE/);
+  marca("pais VE");
+  await sleep(2000);
+  await scroll(500, 1500);
+  await sleep(1200);
+  await scroll(1100, 1500);
+  await sleep(800);
+  await p.goto(`${BASE}/mercado/${PDA}`, { waitUntil: "networkidle" });
+  marca("mercado");
+  await p.waitForFunction(() => { const x = [...document.querySelectorAll("button")].find((b) => /^Adivinar SÍ/.test(b.textContent || "")); return x && !x.disabled; }, null, { timeout: 60000 });
+  await sleep(2000);
+  const caja = await p.getByRole("heading", { name: "Adivina SÍ" }).boundingBox();
+  await scroll((caja?.y ?? 600) - 120, 1300);
+  await p.getByRole("button", { name: "+5" }).click({ force: true });
+  await sleep(1200);
+  await p.getByRole("button", { name: /^Adivinar SÍ \d+¢$/ }).click({ force: true });
+  marca("adivinar SI");
+  await sleep(1300);
+  await p.getByRole("button", { name: "Confirmar: adivino SÍ" }).click({ force: true });
+  marca("confirmar");
+  await p.getByRole("link", { name: /Ver la transacción/ }).waitFor({ timeout: 90000 });
+  marca("firmado en devnet");
+  await sleep(3500);
+  await ctx.close();
+  await b.close();
+  const webm = fs.readdirSync(OUT).filter((f) => f.endsWith(".webm")).map((f) => ({ f, t: fs.statSync(`${OUT}/${f}`).mtimeMs })).sort((a, c) => c.t - a.t);
+  console.log(marcas.join("\n"));
+  console.log("VIDEO", webm.map((x) => x.f).join(" "));
+})().catch((e) => { console.error("FALLO", e.message.slice(0, 300)); process.exit(1); });
