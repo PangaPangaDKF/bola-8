@@ -3,7 +3,7 @@ import seeds from "@/data/seeds.json";
 import { Bandera } from "@/components/Bandera";
 
 export const PAISES_LANDING = [
-  { code: "VE", nombre: "Venezuela", tema: "Luz, dólar y béisbol" },
+  { code: "VE", nombre: "Venezuela", tema: "Apagones, Navidad y dólar" },
   { code: "CO", nombre: "Colombia", tema: "TRM, Liga BetPlay y la calle" },
   { code: "AR", nombre: "Argentina", tema: "Dólar MEP, IPC y fútbol" },
 ] as const;
@@ -18,11 +18,11 @@ export function conteoPorPais(): Record<string, number> {
 export function LandingPaises() {
   const conteo = conteoPorPais();
   return (
-    <ul className="grid gap-4">
+    <ul className="grid min-w-0 grid-cols-1 gap-4">
       {PAISES_LANDING.map((p, i) => {
         const ejemplo = seeds.find((s) => s.pais === p.code);
         return (
-          <li key={p.code} className="anim-entrar" style={{ animationDelay: `${120 + i * 80}ms` }}>
+          <li key={p.code} className="anim-entrar min-w-0" style={{ animationDelay: `${120 + i * 80}ms` }}>
             <Link
               href={`/pais/${p.code}`}
               className="tarjeta tarjeta-viva group flex items-center gap-4 p-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky sm:p-5"

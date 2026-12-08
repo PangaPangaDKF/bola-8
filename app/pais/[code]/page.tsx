@@ -21,7 +21,7 @@ export default function PaisPage() {
   const pais = PAISES.find((p) => p.code === code);
   const registro = registroJson as Registro;
   const seeds = useMemo(
-    () => MERCADOS_SEED.filter((m) => m.pais === code || m.pais === "GLOBAL"),
+    () => MERCADOS_SEED.filter((m) => m.pais === code),
     [code],
   );
   const [estados, setEstados] = useState<Record<string, Estado>>({});
@@ -108,7 +108,7 @@ export default function PaisPage() {
                 </h1>
               </div>
               <p className="mt-3 max-w-2xl text-sm text-ice/85 sm:text-base">
-                Bola 8: lo que la gente de aquí sabe · Moneda local:{" "}
+                ¿Qué vas a adivinar hoy? · Moneda local:{" "}
                 <span className="font-mono text-sun">{pais.moneda}</span> · Mercados sobre pm-AMM (devnet).
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function PaisPage() {
                 onClick={() => setCreandoEn(codigo)}
                 className="btn btn-sol min-h-11 w-full shrink-0 sm:w-auto"
               >
-                + Crear predicción para {pais.nombre}
+                + Crear adivinanza en {pais.nombre}
               </button>
             ) : null}
           </div>
@@ -137,7 +137,7 @@ export default function PaisPage() {
         <PrediccionesGente code={codigo} nuevas={nuevas} />
 
         <section className="grid gap-4">
-          <h2 className="font-display text-2xl tracking-tight text-ink">Mercados destacados</h2>
+          <h2 className="font-display text-2xl tracking-tight text-ink">Adivinanzas destacadas</h2>
           {seeds.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {seeds.map((s, i) => {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Bungee, DM_Mono } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
+import { Cinta } from "@/components/Cinta";
 import "./globals.css";
 
 // Type pairing taken from predictfully.app: a chunky display face, Archivo for text, DM Mono for numbers.
@@ -8,9 +9,9 @@ const bungee = Bungee({ variable: "--font-bungee", subsets: ["latin"], weight: "
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 const dmMono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight: ["400", "500"] });
 
-const TITULO = "Bola 8 — mercados de predicción locales";
+const TITULO = "Bola 8 — Adivina qué pasa en Venezuela, Colombia y Argentina";
 const DESCRIPCION =
-  "Pregúntale a la Bola 8 de tu país: mercados de predicción locales en un mapa, sobre Solana (pm-AMM, devnet, dinero de prueba).";
+  "Elige el mercado, adivina y cobra: Venezuela, Colombia y Argentina en un mapa, sobre Solana (pm-AMM, devnet, dinero de prueba).";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es" className={`${bungee.variable} ${archivo.variable} ${dmMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-ice text-ink">
         <Cabecera />
+        <Cinta />
         {children}
       </body>
     </html>

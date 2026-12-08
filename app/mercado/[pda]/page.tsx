@@ -134,7 +134,7 @@ export default function MercadoPage() {
               <>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                   <span className="etiqueta rounded-full bg-ice px-3 py-1 text-deep">{estado.resolved ? "Resuelto" : estado.expired ? "Cerrado" : "Abierto"}</span>
-                  <span className="font-mono text-xs text-muted">{estado.secondsLeft > 0 ? `Cierra en ${Math.floor(estado.secondsLeft / 3600)}h ${Math.floor((estado.secondsLeft % 3600) / 60)}m` : "Vencido"}</span>
+                  <span className="font-mono text-xs text-muted">{estado.secondsLeft >= 172800 ? `Cierra en ${Math.floor(estado.secondsLeft / 86400)} días` : estado.secondsLeft > 0 ? `Cierra en ${Math.floor(estado.secondsLeft / 3600)}h ${Math.floor((estado.secondsLeft % 3600) / 60)}m` : "Vencido"}</span>
                 </div>
                 <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
                   <div>
@@ -164,7 +164,7 @@ export default function MercadoPage() {
 
           {meta ? (
             <section className="tarjeta anim-entrar grid gap-3 p-6" style={{ animationDelay: "120ms" }}>
-              <h2 className="font-display text-base tracking-tight text-ink">Reglas de esta predicción{meta.nicho ? ` · ${meta.nicho}` : ""}</h2>
+              <h2 className="font-display text-base tracking-tight text-ink">Reglas de esta adivinanza{meta.nicho ? ` · ${meta.nicho}` : ""}</h2>
               <ReglasNicho criteria={meta.criteria} voidCondition={meta.voidCondition} fuentes={meta.fuentes} />
             </section>
           ) : null}
@@ -197,7 +197,7 @@ export default function MercadoPage() {
             </>
           ) : (
             <>
-              <h2 className="font-display text-lg tracking-tight text-ink">Comprar SÍ</h2>
+              <h2 className="font-display text-lg tracking-tight text-ink">Adivina SÍ</h2>
               <label className="mt-3 block text-sm font-bold text-ink" htmlFor="cantidad">Cuánto pones (mUSDC)</label>
               <input id="cantidad" type="number" min={1} max={balances?.usdc ?? 1000} step={1} value={cantidad} onChange={(e) => { setCantidad(Number(e.target.value)); setConfirmando(false); }} className="campo mt-1.5 min-h-11 font-mono text-lg font-medium" />
               <div className="mt-2.5 flex gap-2" role="group" aria-label="Sumar monto rápido">
@@ -212,18 +212,18 @@ export default function MercadoPage() {
                   <dt className="text-muted">Comisión incluida</dt>
                   <dd className="text-right font-mono text-ink">{(cotizacion.fee / 1_000_000).toFixed(4)} mUSDC</dd>
                   <dt className="text-muted">Precio promedio</dt>
-                  <dd className="text-right font-mono text-ink">{(cotizacion.avgPrice * 100).toFixed(1)}%</dd>
+                  <dd className="text-right font-mono text-ink">{cotizacion.out > 0 ? ((cantidad * 1_000_000) / cotizacion.out * 100).toFixed(1) : "—"}¢</dd>
                 </dl>
               ) : (
                 <p className="mt-4 text-sm text-muted">No hay cotización para esa cantidad.</p>
               )}
               {confirmando ? (
                 <div className="mt-4 flex gap-2.5">
-                  <button onClick={operar} disabled={!puedeOperar} className="btn btn-si min-h-11 flex-1">{ocupado ? "Firmando…" : "Confirmar compra"}</button>
+                  <button onClick={operar} disabled={!puedeOperar} className="btn btn-si min-h-11 flex-1">{ocupado ? "Firmando…" : "Confirmar: adivino SÍ"}</button>
                   <button onClick={() => setConfirmando(false)} className="btn btn-blanco min-h-11">Cancelar</button>
                 </div>
               ) : (
-                <button onClick={() => setConfirmando(true)} disabled={!puedeOperar} className="btn btn-si mt-4 min-h-11 w-full">{status !== "ready" ? "Preparando billetera…" : "Ver operación"}</button>
+                <button onClick={() => setConfirmando(true)} disabled={!puedeOperar} className="btn btn-si mt-4 min-h-11 w-full">{status !== "ready" ? "Preparando billetera…" : `Adivinar SÍ ${siPct}¢`}</button>
               )}
               {status === "ready" && balances && balances.sol <= 0.001 ? (
                 <p className="mt-2 text-xs font-medium text-down">Tu billetera de prueba aún no tiene SOL para la comisión de red.</p>

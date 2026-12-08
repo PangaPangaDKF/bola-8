@@ -51,10 +51,10 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label="Mapa de Sudamérica: toca Venezuela, Colombia o Argentina">
       <defs>
         <pattern id="puntos" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1" fill="#6db6eb" opacity="0.18" />
+          <circle cx="2" cy="2" r="1" fill="#9945ff" opacity="0.22" />
         </pattern>
         <filter id="sombra-pais" x="-10%" y="-10%" width="120%" height="130%">
-          <feDropShadow dx="0" dy="4" stdDeviation="0" floodColor="#c28400" floodOpacity="1" />
+          <feDropShadow dx="0" dy="4" stdDeviation="0" floodColor="#0b9f63" floodOpacity="1" />
         </filter>
       </defs>
       <rect width={W} height={H} fill="url(#puntos)" />
@@ -64,7 +64,7 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
         const d = path(f as never);
         if (!d) return null;
         if (!pais) {
-          return <path key={i} d={d} fill="#1c3a63" stroke="#0b2545" strokeWidth={0.8} aria-hidden="true" />;
+          return <path key={i} d={d} fill="#2a2350" stroke="#14102b" strokeWidth={0.8} aria-hidden="true" />;
         }
         const activo = seleccionado === pais.code || encima === pais.code;
         return (
@@ -73,9 +73,9 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
             d={d}
             role="link"
             tabIndex={0}
-            aria-label={`${pais.nombre}: ver y crear predicciones`}
-            fill={activo ? "#ffd15e" : "#ffc83d"}
-            stroke="#0b2545"
+            aria-label={`${pais.nombre}: ver mercados y adivinar`}
+            fill={activo ? "#5cf7b8" : "#14f195"}
+            stroke="#14102b"
             strokeWidth={1.2}
             filter="url(#sombra-pais)"
             style={{
@@ -112,8 +112,8 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
         const activo = encima === p.code;
         return (
           <g key={p.code} pointerEvents="none" aria-hidden="true">
-            <circle cx={x} cy={y} r="7" fill="#ffc83d" className="anim-pulso" />
-            <circle cx={x} cy={y} r="6" fill="#0b2545" stroke="#fff" strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="7" fill="#14f195" className="anim-pulso" />
+            <circle cx={x} cy={y} r="6" fill="#9945ff" stroke="#fff" strokeWidth="2.5" />
             <g
               style={{
                 transform: activo ? "translateY(-4px) scale(1.05)" : "none",
@@ -122,8 +122,8 @@ function MapaMundoBase({ onPais, seleccionado, conteo = {} }: Props) {
                 transition: "transform 200ms cubic-bezier(0.34,1.56,0.64,1)",
               }}
             >
-              <rect x={x + dx - ancho / 2} y={y + dy - 44} width={ancho} height="26" rx="13" fill="#fff" stroke="#0b2545" strokeWidth="1.5" />
-              <text x={x + dx} y={y + dy - 26.5} textAnchor="middle" fontSize="12" fill="#0b2545" style={{ fontFamily: "var(--font-bungee), system-ui, sans-serif" }}>
+              <rect x={x + dx - ancho / 2} y={y + dy - 44} width={ancho} height="26" rx="13" fill="#fff" stroke="#14102b" strokeWidth="1.5" />
+              <text x={x + dx} y={y + dy - 26.5} textAnchor="middle" fontSize="12" fill="#14102b" style={{ fontFamily: "var(--font-bungee), system-ui, sans-serif" }}>
                 {texto}
               </text>
             </g>

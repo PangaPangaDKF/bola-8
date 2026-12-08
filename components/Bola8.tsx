@@ -50,8 +50,8 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
           <stop offset="100%" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`ventana-${id}`} cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stopColor="#173a8a" />
-          <stop offset="100%" stopColor="#030a24" />
+          <stop offset="0%" stopColor="#3a1680" />
+          <stop offset="100%" stopColor="#0a0418" />
         </radialGradient>
       </defs>
       <circle cx="100" cy="100" r="92" fill={`url(#cuerpo-${id})`} />
@@ -60,7 +60,7 @@ export function Bola8({ tamano = 260, className = "", interactiva = true }: Prop
         <g>
           <circle cx="100" cy="104" r="44" fill={`url(#ventana-${id})`} stroke="#000" strokeWidth="3" />
           <g className="anim-revelar" style={{ transformOrigin: "100px 104px" }}>
-            <path d="M100 72 L134 128 L66 128 Z" fill="#2f6fe0" stroke="#5b8ff0" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M100 72 L134 128 L66 128 Z" fill="#9945ff" stroke="#c08bff" strokeWidth="1.5" strokeLinejoin="round" />
             {respuesta.split("\n").map((linea, i, arr) => (
               <text
                 key={i}

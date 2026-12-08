@@ -1,6 +1,6 @@
 const PASOS = [
   { n: 1, titulo: "Elige tu país", texto: "Toca tu país en el mapa y mira qué se pregunta por ahí." },
-  { n: 2, titulo: "Crea o compra SÍ / NO", texto: "Crea tu predicción local o compra SÍ o NO en una que ya exista." },
+  { n: 2, titulo: "Adivina: SÍ o NO", texto: "Crea tu adivinanza local o compra SÍ o NO en una que ya exista." },
   { n: 3, titulo: "Al cierre, se resuelve", texto: "Quien la creó la resuelve con su fuente y los ganadores cobran." },
 ] as const;
 
@@ -41,7 +41,6 @@ export function PorQueSolana() {
   return (
     <section aria-labelledby="solana-titulo" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
       <div className="relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-10">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sky/20 blur-3xl" />
         <p className="etiqueta text-sky">Hecho sobre Solana · pm-AMM</p>
         <h2 id="solana-titulo" className="mt-2 font-display text-3xl sm:text-4xl">
           Por qué Solana

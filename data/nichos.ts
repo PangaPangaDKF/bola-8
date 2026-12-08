@@ -22,7 +22,7 @@ export type Nicho = {
 };
 
 export const METODO_RESOLUCION =
-  "Quien crea la predicción la resuelve a mano después de la fecha de cierre, citando la fuente. Sin oráculo.";
+  "Quien crea la adivinanza la resuelve a mano después de la fecha de cierre, citando la fuente. Sin oráculo.";
 
 export const NICHOS: Record<CodigoPais, Nicho[]> = {
   VE: [

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node CommonJS script, run with `node`, not bundled */
 // Resolve one seeded market with the builder wallet (server-side demo only).
 // Usage: node scripts/resolver.cjs <marketPda> <yes|no>
 const fs = require("fs");

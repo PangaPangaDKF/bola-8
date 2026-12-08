@@ -20,7 +20,7 @@ export function CrearPrediccion({ code, nombrePais, onCreado, abierto, onCambiar
   const cambiar = (v: boolean) => (onCambiarAbierto ? onCambiarAbierto(v) : setInterno(v));
   if (!visible) {
     if (esControlado) return null;
-    return <button type="button" onClick={() => cambiar(true)} className="btn btn-sol min-h-11">+ Crear predicción para {nombrePais}</button>;
+    return <button type="button" onClick={() => cambiar(true)} className="btn btn-sol min-h-11">+ Crear adivinanza en {nombrePais}</button>;
   }
   return <PanelCrear key={code} code={code} nombrePais={nombrePais} onCreado={onCreado} onCerrar={() => cambiar(false)} />;
 }
@@ -51,7 +51,7 @@ function traducirError(e: unknown): string {
   if (m.includes("insufficient") || m.includes("0x1")) return "Saldo insuficiente de SOL o mUSDC de prueba.";
   if (m.includes("blockhash") || m.includes("timeout") || m.includes("fetch") || m.includes("429"))
     return "La red devnet no respondió a tiempo. Intenta de nuevo en unos segundos.";
-  return `No se pudo crear la predicción: ${msg}`;
+  return `No se pudo crear la adivinanza: ${msg}`;
 }
 
 type PanelProps = { code: CodigoPais; nombrePais: string; onCreado: (p: PrediccionGente) => void; onCerrar: () => void };
@@ -145,11 +145,11 @@ function PanelCrear({ code, nombrePais, onCreado, onCerrar }: PanelProps) {
   return (
     <form
       onSubmit={crear}
-      aria-label={`Crear predicción para ${nombrePais}`}
+      aria-label={`Crear adivinanza en ${nombrePais}`}
       className="tarjeta anim-entrar grid gap-5 p-6"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg tracking-tight text-ink">Nueva predicción · {nombrePais}</h2>
+        <h2 className="font-display text-lg tracking-tight text-ink">Nueva adivinanza · {nombrePais}</h2>
         <button type="button" onClick={onCerrar} disabled={enviando} aria-label="Cerrar" className="btn btn-blanco min-h-11 min-w-11 px-0 py-0 text-base">
           ✕
         </button>
@@ -209,7 +209,7 @@ function PanelCrear({ code, nombrePais, onCreado, onCerrar }: PanelProps) {
       <ReglasNicho criteria={nicho.defaultCriteria} voidCondition={nicho.voidCondition} fuentes={nicho.fuentes} />
 
       <button type="submit" disabled={!puedeEnviar} className="btn btn-sol min-h-11 w-full">
-        {enviando ? "Creando en devnet…" : !listo ? "Preparando billetera…" : "Crear predicción"}
+        {enviando ? "Creando en devnet…" : !listo ? "Preparando billetera…" : "Crear adivinanza"}
       </button>
 
       {error ? <p role="alert" className="rounded-xl bg-down-soft px-4 py-3 break-words text-sm font-semibold text-down">{error}</p> : null}

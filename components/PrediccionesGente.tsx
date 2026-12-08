@@ -24,7 +24,7 @@ export function PrediccionesGente({ code, nuevas }: Props) {
       .then(async (res) => {
         const body = (await res.json().catch(() => ({}))) as { mercados?: PrediccionGente[]; error?: string };
         if (!res.ok || !Array.isArray(body.mercados)) {
-          setCarga({ estado: "error", msg: body.error ?? "No se pudieron leer las predicciones." });
+          setCarga({ estado: "error", msg: body.error ?? "No se pudieron leer las adivinanzas." });
           return;
         }
         setCarga({ estado: "ok", lista: body.mercados });
@@ -47,7 +47,7 @@ export function PrediccionesGente({ code, nuevas }: Props) {
   return (
     <section aria-labelledby="gente-titulo" className="grid gap-4">
       <h2 id="gente-titulo" className="font-display text-2xl tracking-tight text-ink">
-        Predicciones de la gente
+        Adivinanzas de la gente
       </h2>
 
       {carga.estado === "cargando" && lista.length === 0 ? (
@@ -58,7 +58,7 @@ export function PrediccionesGente({ code, nuevas }: Props) {
       ) : null}
       {carga.estado === "ok" && lista.length === 0 ? (
         <p className="tarjeta p-6 text-sm font-medium text-muted">
-          Todavía nadie creó una predicción aquí. ¡Sé el primero!
+          Todavía nadie adivina aquí. ¡Sé el primero!
         </p>
       ) : null}
 

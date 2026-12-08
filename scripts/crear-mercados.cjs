@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node CommonJS script, run with `node`, not bundled */
 // Create this project's seeded pm-AMM markets on devnet and record their PDAs.
 // Idempotent: skips a seed already present in data/mercados.json.
 // Run from web/: node scripts/crear-mercados.cjs

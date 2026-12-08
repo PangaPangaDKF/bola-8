@@ -29,7 +29,9 @@ export const DEVNET = {
   rpc: "https://api.devnet.solana.com",
   programId: new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"),
   usdcMint: new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ"), // mUSDC, 6 dp
-  faucetUrl: "https://pm-amm-devnet.vercel.app/api/faucet",
+  // The public pm-AMM faucet is down (HTTP 500 + CORS, 2026-12-08); our /api/sponsor route tops wallets up.
+  // Set NEXT_PUBLIC_PMAMM_FAUCET_URL to use it again.
+  faucetUrl: process.env.NEXT_PUBLIC_PMAMM_FAUCET_URL ?? "",
 };
 
 /** Change it per app so two apps on the same domain don't share a wallet. */
@@ -98,6 +100,7 @@ export type FundResult =
  * `{ funded: false, reason }` so the UI can show it.
  */
 export async function fundBurner(connection: Connection, owner: PublicKey): Promise<FundResult> {
+  if (!DEVNET.faucetUrl) return { funded: false, reason: "faucet off: sponsor route tops up" };
   try {
     const res = await fetch(DEVNET.faucetUrl, {
       method: "POST",

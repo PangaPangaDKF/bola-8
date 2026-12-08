@@ -1,5 +1,50 @@
 [
   {
+    "id": "ve-luz-nochebuena",
+    "pais": "VE",
+    "pregunta": "¿Se va la luz en Maracaibo en plena Nochebuena?",
+    "personaje": "adivina",
+    "dias": 17,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ve-apagon-24",
+    "pais": "VE",
+    "pregunta": "¿Hay apagón nacional antes del 24 de diciembre?",
+    "personaje": "deidad",
+    "dias": 16,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ve-hallacas-luz",
+    "pais": "VE",
+    "pregunta": "¿Se cocinan las hallacas sin que se vaya la luz?",
+    "personaje": "adivina",
+    "dias": 17,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ve-nino-planta",
+    "pais": "VE",
+    "pregunta": "¿El Niño Jesús trae planta eléctrica este año?",
+    "personaje": "deidad",
+    "dias": 18,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
+    "id": "ve-canonazo-luz",
+    "pais": "VE",
+    "pregunta": "¿Se va la luz en el cañonazo de Año Nuevo?",
+    "personaje": "trader",
+    "dias": 24,
+    "precioInicialBps": 5000,
+    "liquidezUsdc": 20
+  },
+  {
     "id": "ve-luz-maracaibo",
     "pais": "VE",
     "pregunta": "¿Vuelve la luz en Maracaibo antes de las 10 pm?",

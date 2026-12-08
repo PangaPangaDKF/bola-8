@@ -52,5 +52,35 @@
     "signature": "Pp6ED7emeKfyfvdRcXmDMr9wVR94dRbhGJcEaeh6TomQKqtveDkdWoMsfCBkqf3EVryk4yT5e5T8ze8WpBTipSv",
     "endTs": 1796702578,
     "creado": "2026-12-08T03:47:58.463Z"
+  },
+  "ve-luz-nochebuena": {
+    "pda": "7JYSqC638T56vGwtdaoHLUTdeHwKqPQHohKu5Z7KPP7Y",
+    "signature": "589Hd15SQdmPzTGfye3LY1kGpo2J5HJMCKwz9mSm2qquoDvP9rgYQHnJxyVzmhmGeNUiFmDR1DgXupPsk2ctx74Z",
+    "endTs": 1798218243,
+    "creado": "2026-12-08T17:04:03.243Z"
+  },
+  "ve-apagon-24": {
+    "pda": "5mv9jLqWSvqtqZzmJhp7UJmuJk5KDsKTXqL5Tra7MYka",
+    "signature": "58DJdprmUCwyAjzftaxeKZEUwFpyXSiyS6vtU79Ru6rWkfVMBkamtPWmbW9PyawhKH8TU4m8qrFkNSqqxD6pgoue",
+    "endTs": 1798131846,
+    "creado": "2026-12-08T17:04:06.037Z"
+  },
+  "ve-hallacas-luz": {
+    "pda": "RPtprpHqLyK5cs2p4KdBpZ2FgMv2dLPVKVWpLKcGhMF",
+    "signature": "kgXWk5UbA2ArwzFV1chcVMQserTR3Mx1V3cAdjiwoMa8MYo6LBKa3JojZ6dbjXS2aLKhQvLVoic3WR2CjaG2vps",
+    "endTs": 1798218247,
+    "creado": "2026-12-08T17:04:07.622Z"
+  },
+  "ve-nino-planta": {
+    "pda": "AwrQdh2sdpV33mR8WvUFxxL6x3GtfAdsPZkFy6zXuPDp",
+    "signature": "3Xo4jb9gVdDoeJiAgMDoNWueEt94sgcdgjV97uvBjNVunLZNV39hC1bTe3BMnnw9mpy9RVJSSW4KX6DxrNZ4wjN5",
+    "endTs": 1798304649,
+    "creado": "2026-12-08T17:04:09.887Z"
+  },
+  "ve-canonazo-luz": {
+    "pda": "9ctnGhos5Ey12MSJQkCvSH8hFK7CfrqMJR7efuy2AxLF",
+    "signature": "4aEtWC542GE4NeVcwySkse7Qgv7H93G7mcZS4bh1PvnvFMmpUAfCVGesACca7zP4WVwbBB1ZhNauCvX5YYUp1Ppz",
+    "endTs": 1798823051,
+    "creado": "2026-12-08T17:04:11.634Z"
   }
 }
