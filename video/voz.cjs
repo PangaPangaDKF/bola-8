@@ -4,14 +4,16 @@ const KEY = process.env.ELEVENLABS_API_KEY;
 const VOZ = process.argv[2] || "TX3LPaxmHKxFdv7VOQHJ"; // Liam (premade)
 const OUT = process.argv[3];
 const partes = [
-  "Maracaibo, Venezuela. The power goes out... again. Everyone asks the same question: when is it coming back? He doesn't just complain. He shakes the 8-ball... and opens Bola 8.",
+  "Venezuela. The power goes out... again. Everyone asks the same question: when is it coming back? Where others see a blackout, he sees an opportunity. He shakes the 8-ball... and opens Bola 8.",
   "Most prediction markets are built for Wall Street. Bola 8 is built for everyday life in Venezuela, Colombia and Argentina, where people don't predict... they adivinan. Pick your country on the map. Open a local market, like: will the power come back in Maracaibo before ten p.m.? Then guess yes or no, in one tap. Why Solana? Local markets are tiny bets. Fees of a fraction of a cent and confirmation in about a second make a two-dollar guess worth it. And anyone can open their own market in a minute.",
-  "Nine fifty-eight. The lights come back on. His guess was right.",
+  "Seven fifty-eight. The lights come back on. His guess was right.",
   "When the market resolves, winners claim in USDC. Bola 8: local markets for real life. Built on Solana.",
 ];
 (async () => {
   let total = 0;
+  const solo = (process.argv[4] || "1,2,3,4").split(",").map(Number);
   for (let i = 0; i < partes.length; i++) {
+    if (!solo.includes(i + 1)) continue;
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOZ}?output_format=mp3_44100_128`, {
       method: "POST",
       headers: { "xi-api-key": KEY, "content-type": "application/json", accept: "audio/mpeg" },

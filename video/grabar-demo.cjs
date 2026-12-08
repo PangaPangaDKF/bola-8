@@ -16,6 +16,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pre = await ctx.newPage();
   await pre.goto(`${BASE}/mercado/${PDA}`, { waitUntil: "networkidle" });
   await pre.waitForFunction(() => { const x = [...document.querySelectorAll("button")].find((b) => /^Adivinar SÍ/.test(b.textContent || "")); return x && !x.disabled; }, null, { timeout: 120000 });
+  await pre.goto(`${BASE}/pais/VE`, { waitUntil: "networkidle" });
+  await pre.waitForFunction(() => !/Leyendo|preparación/.test(document.body.innerText), null, { timeout: 60000 });
   await pre.close();
 
   await p.goto(BASE, { waitUntil: "networkidle" });
@@ -33,6 +35,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await sleep(1000);
   await ve.click({ force: true });
   await p.waitForURL(/\/pais\/VE/);
+  await p.waitForFunction(() => !/Leyendo|preparación/.test(document.body.innerText), null, { timeout: 60000 });
   marca("pais VE");
   await sleep(2000);
   await scroll(500, 1500);
