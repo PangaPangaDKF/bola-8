@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bola 8
 
-## Getting Started
+Local prediction markets on a world map, on Solana devnet via pm-AMM. Test money only.
 
-First, run the development server:
+## What it is
+
+Pick your country on a world map, see its local markets, and bet on what you know. Three countries are in scope: Venezuela (VE), Colombia (CO) and Argentina (AR).
+
+- Anyone can create a local prediction for their country.
+- Anyone can buy YES or NO shares.
+- The market creator resolves it, citing a source in the on-chain record.
+- Winners claim their payout.
+
+## Demo flow
+
+1. Open the app at `/` and pick a country on the world map (or go straight to `/pais/CO`).
+2. Inside the country page, open a market or hit **"Crear predicción"**.
+3. Buy YES or NO: the trade sheet shows what you pay, what you receive, the fee and the new probability.
+4. The creator resolves the market citing a source.
+5. Winners claim their winnings.
+
+## How it works
+
+- **Burner wallet in the browser.** On first load a keypair is created and kept in `localStorage`, then funded by the pm-AMM devnet faucet (mUSDC + a little SOL for fees). No wallet extension, no popups: the client signs directly. Devnet only.
+- **`/api/sponsor`** gives 0.02 SOL per burner so new users can pay fees. It is capped (per-wallet cooldown and a total demo cap) and needs the builder wallet only on the server.
+- **Markets are pm-AMM markets.** Creation calls `createMarket` with the market name `"[CO] question"`, so a country's markets are identifiable by prefix.
+- **`/api/mercados/[code]`** lists a country's markets server-side, with a cache and a rate limit, so the browser does not hammer the RPC.
+
+## What is new during the hackathon
+
+Everything in this repo was built during the hackathon, except: the pm-AMM SDK (MIT), the Natural Earth map data served by world-atlas (public domain), and the Next.js / React / Tailwind scaffold from create-next-app.
+
+## Stack
+
+- Next.js 16.5 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4
+- `@solana/web3.js` 1.x, `@pm-amm/sdk`, `@anchor-lang/core`
+- `world-atlas` + `d3-geo` + `topojson-client` for the world map
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Scope | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_URL` | Public (browser) | App URL; used in links and as the API CORS origin. |
+| `NEXT_PUBLIC_SOLANA_RPC` | Public (browser) | Solana RPC endpoint. Defaults to the public devnet RPC. |
+| `SOLANA_RPC_URL` | Server only | Hackathon devnet RPC (Helius / OrbitFlare) with a key. |
+| `BUILDER_WALLET_JSON` | Server only, **secret** | Devnet wallet that sponsors 0.02 SOL per burner. On Vercel set it as a secret env var. |
 
-## Learn More
+Public variables reach the browser. Never put a keyed RPC URL or a secret in a `NEXT_PUBLIC_` variable.
 
-To learn more about Next.js, take a look at the following resources:
+## Security notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- No keys in the client: the only client-side key is the disposable devnet burner, stored in `localStorage`.
+- The builder wallet is used only as a server secret (never imported by client code).
+- The sponsor endpoint and the markets API are rate limited.
+- The Content-Security-Policy is report-only, so the demo cannot break; the other security headers (frame deny, nosniff, referrer policy, permissions policy, HSTS) are enforced.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Honest limitations
 
-## Deploy on Vercel
+- Devnet only, test money: not real funds and not financial advice.
+- Resolution is manual by the market creator: there is no oracle.
+- The sponsor cap and the rate limits live in memory, per server instance.
+- The burner key sits in `localStorage`: fine for a devnet demo, never for mainnet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Devnet addresses
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Program ID: `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`
+- mUSDC mint: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
