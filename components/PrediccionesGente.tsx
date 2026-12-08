@@ -45,41 +45,61 @@ export function PrediccionesGente({ code, nuevas }: Props) {
   });
 
   return (
-    <section aria-labelledby="gente-titulo" className="grid gap-3">
-      <h2 id="gente-titulo" className="text-2xl font-black">
+    <section aria-labelledby="gente-titulo" className="grid gap-4">
+      <h2 id="gente-titulo" className="font-display text-2xl tracking-tight text-ink">
         Predicciones de la gente
       </h2>
 
       {carga.estado === "cargando" && lista.length === 0 ? (
-        <p className="text-sm text-slate-400">Leyendo devnet…</p>
+        <p className="tarjeta p-5 text-sm text-muted">Leyendo devnet…</p>
       ) : null}
-      {carga.estado === "error" ? <p className="text-sm text-red-300">{carga.msg}</p> : null}
+      {carga.estado === "error" ? (
+        <p className="tarjeta bg-down-soft p-5 text-sm font-semibold text-down">{carga.msg}</p>
+      ) : null}
       {carga.estado === "ok" && lista.length === 0 ? (
-        <p className="rounded-3xl border border-slate-800 bg-slate-950/70 p-5 text-slate-300">
+        <p className="tarjeta p-6 text-sm font-medium text-muted">
           Todavía nadie creó una predicción aquí. ¡Sé el primero!
         </p>
       ) : null}
 
-      {lista.map((p) => (
-        <article
-          key={p.pda}
-          className="rounded-3xl border border-slate-800 bg-slate-950/70 p-5 transition hover:border-amber-500/50"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <h3 className="max-w-xl text-lg font-bold">{p.pregunta}</h3>
-            <span className="rounded-full bg-amber-400/10 px-3 py-1 text-sm font-bold text-amber-300">
-              SÍ {(p.precio * 100).toFixed(0)}%
-            </span>
-          </div>
-          <p className="mt-2 text-sm text-slate-400">{estadoTexto(p)}</p>
-          <Link
-            href={`/mercado/${p.pda}`}
-            className="mt-4 inline-block rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
-          >
-            Ver y operar →
-          </Link>
-        </article>
-      ))}
+      {lista.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {lista.map((p, i) => {
+            const pct = Math.min(100, Math.max(0, Math.round(p.precio * 100)));
+            return (
+              <article
+                key={p.pda}
+                style={{ animationDelay: `${i * 60}ms` }}
+                className="tarjeta tarjeta-viva anim-entrar flex flex-col justify-between gap-4 p-5"
+              >
+                <h3 className="line-clamp-2 text-base font-bold leading-snug text-ink">{p.pregunta}</h3>
+
+                <div className="grid gap-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-mono text-3xl font-medium text-up">{pct}%</span>
+                    <span className="etiqueta text-muted">SÍ</span>
+                  </div>
+                  <div className="barra">
+                    <span style={{ width: `${pct}%` }} />
+                  </div>
+                  <p className="font-mono text-xs text-muted">{estadoTexto(p)}</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link href={`/mercado/${p.pda}`} className="btn btn-si min-h-11 px-3 text-sm">
+                    <span>SÍ</span>
+                    <span className="font-mono">{pct}%</span>
+                  </Link>
+                  <Link href={`/mercado/${p.pda}`} className="btn btn-no min-h-11 px-3 text-sm">
+                    <span>NO</span>
+                    <span className="font-mono">{100 - pct}%</span>
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : null}
     </section>
   );
 }

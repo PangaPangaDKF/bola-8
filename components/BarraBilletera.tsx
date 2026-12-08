@@ -12,22 +12,26 @@ type Props = {
 
 export function BarraBilletera({ publicKey, balances, status, error }: Props) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3 text-sm">
-      <span className="rounded-full bg-red-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-red-300">
+    <div className="tarjeta flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 text-sm">
+      <span className="etiqueta rounded-full bg-ice px-3 py-1.5 text-deep">
         devnet · dinero de prueba
       </span>
       {status === "ready" && publicKey ? (
-        <>
-          <span className="text-slate-400">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-xs text-muted">
             {publicKey.toBase58().slice(0, 4)}…{publicKey.toBase58().slice(-4)}
           </span>
-          <span className="font-semibold text-lime-300">{balances?.sol.toFixed(3) ?? "…"} SOL</span>
-          <span className="font-semibold text-amber-300">{balances?.usdc.toFixed(2) ?? "…"} mUSDC</span>
-        </>
+          <span className="rounded-full bg-up-soft px-2.5 py-1 font-mono text-xs font-medium text-up">
+            {balances?.sol.toFixed(3) ?? "…"} SOL
+          </span>
+          <span className="rounded-full bg-ice px-2.5 py-1 font-mono text-xs font-medium text-ink">
+            {balances?.usdc.toFixed(2) ?? "…"} mUSDC
+          </span>
+        </div>
       ) : status === "error" ? (
-        <span className="text-red-300">{error ?? "No se pudo preparar la billetera"}</span>
+        <span className="font-semibold text-down">{error ?? "No se pudo preparar la billetera"}</span>
       ) : (
-        <span className="text-slate-400">Preparando tu billetera de prueba…</span>
+        <span className="text-muted">Preparando tu billetera de prueba…</span>
       )}
     </div>
   );
