@@ -6,17 +6,40 @@ import {
   Transaction,
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
+import {
+  createAssociatedTokenAccountIdempotentInstruction,
+  createTransferCheckedInstruction,
+  getAssociatedTokenAddressSync,
+} from "@solana/spl-token";
+import { USDC_MINT } from "@/lib/config";
 import { billeteraConstructora, conexionDevnet } from "@/lib/server/builder";
 import { clientIp, rateLimit } from "@/lib/server/rateLimit";
 
 export const runtime = "nodejs";
 
-const DROP = Math.round(0.02 * LAMPORTS_PER_SOL);
-const MAXIMO = 2 * LAMPORTS_PER_SOL;
-const MINIMO = 0.005 * LAMPORTS_PER_SOL;
+// Devnet test money only. Plan B for when the pm-AMM faucet is down (PROVEN 2026-12-08: HTTP 500):
+// each burner gets SOL for fees/rent and mUSDC to trade or seed a market, once per hour, with
+// per-instance caps (they reset when the server instance restarts: devnet demo, said in README).
+const SOL_DROP = Math.round(0.05 * LAMPORTS_PER_SOL);
+const SOL_MINIMO = 0.01 * LAMPORTS_PER_SOL;
+const SOL_TOPE = 3 * LAMPORTS_PER_SOL;
+const USDC_DECIMALES = 6;
+const USDC_DROP = 50 * 10 ** USDC_DECIMALES;
+const USDC_MINIMO = 10 * 10 ** USDC_DECIMALES;
+const USDC_TOPE = 500 * 10 ** USDC_DECIMALES;
 
 const ultimo = new Map<string, number>();
-let entregado = 0;
+let solEntregado = 0;
+let usdcEntregado = 0;
+
+async function saldoUsdc(connection: ReturnType<typeof conexionDevnet>, ata: PublicKey): Promise<number> {
+  try {
+    const b = await connection.getTokenAccountBalance(ata);
+    return Number(b.value.amount);
+  } catch {
+    return 0; // no token account yet
+  }
+}
 
 export async function POST(req: Request) {
   const limite = rateLimit(`sponsor:${clientIp(req)}`, 5, 60_000);
@@ -37,29 +60,44 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "billetera inválida" }, { status: 400 });
   }
-  if (wallet.equals(kp.publicKey)) return NextResponse.json({ error: "billetera inválida" }, { status: 400 });
+  if (wallet.equals(kp.publicKey) || !PublicKey.isOnCurve(wallet.toBytes())) {
+    return NextResponse.json({ error: "billetera inválida" }, { status: 400 });
+  }
 
   const connection = conexionDevnet();
-  const saldo = await connection.getBalance(wallet);
-  if (saldo >= MINIMO) return NextResponse.json({ ok: true, omitido: "ya tiene SOL" });
+  const ataDestino = getAssociatedTokenAddressSync(USDC_MINT, wallet);
+  const [sol, usdc] = await Promise.all([connection.getBalance(wallet), saldoUsdc(connection, ataDestino)]);
+  if (sol >= SOL_MINIMO && usdc >= USDC_MINIMO) return NextResponse.json({ ok: true, omitido: "ya tiene saldo" });
+  const darSol = sol < SOL_MINIMO && solEntregado + SOL_DROP <= SOL_TOPE;
+  const darUsdc = usdc < USDC_MINIMO && usdcEntregado + USDC_DROP <= USDC_TOPE;
+  if (!darSol && !darUsdc) return NextResponse.json({ error: "límite del demo alcanzado" }, { status: 429 });
 
   const clave = wallet.toBase58();
   if (Date.now() - (ultimo.get(clave) ?? 0) < 3_600_000) {
     return NextResponse.json({ error: "espera una hora" }, { status: 429 });
   }
-  if (entregado + DROP > MAXIMO) {
-    return NextResponse.json({ error: "límite del demo alcanzado" }, { status: 429 });
-  }
 
   try {
-    const tx = new Transaction().add(
-      SystemProgram.transfer({ fromPubkey: kp.publicKey, toPubkey: wallet, lamports: DROP }),
-    );
+    const tx = new Transaction();
+    if (darSol) tx.add(SystemProgram.transfer({ fromPubkey: kp.publicKey, toPubkey: wallet, lamports: SOL_DROP }));
+    if (darUsdc) {
+      const ataOrigen = getAssociatedTokenAddressSync(USDC_MINT, kp.publicKey);
+      tx.add(
+        createAssociatedTokenAccountIdempotentInstruction(kp.publicKey, ataDestino, wallet, USDC_MINT),
+        createTransferCheckedInstruction(ataOrigen, USDC_MINT, ataDestino, kp.publicKey, USDC_DROP, USDC_DECIMALES),
+      );
+    }
     const signature = await sendAndConfirmTransaction(connection, tx, [kp], { commitment: "confirmed" });
     ultimo.set(clave, Date.now());
-    entregado += DROP;
-    return NextResponse.json({ ok: true, signature, sol: 0.02 });
+    if (darSol) solEntregado += SOL_DROP;
+    if (darUsdc) usdcEntregado += USDC_DROP;
+    return NextResponse.json({
+      ok: true,
+      signature,
+      sol: darSol ? SOL_DROP / LAMPORTS_PER_SOL : 0,
+      usdc: darUsdc ? USDC_DROP / 10 ** USDC_DECIMALES : 0,
+    });
   } catch {
-    return NextResponse.json({ error: "no se pudo enviar SOL" }, { status: 502 });
+    return NextResponse.json({ error: "no se pudo enviar el saldo de prueba" }, { status: 502 });
   }
 }

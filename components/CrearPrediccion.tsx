@@ -116,7 +116,7 @@ function PanelCrear({ code, nombrePais, onCreado, onCerrar }: PanelProps) {
     setHecho(null);
     try {
       let { balances } = await ensureFunded(connection, publicKey);
-      if (balances.sol < SOL_MINIMO) {
+      if (balances.sol < SOL_MINIMO || balances.usdc < liquidez) {
         await fetch("/api/sponsor", {
           method: "POST",
           headers: { "content-type": "application/json" },
